@@ -1,6 +1,6 @@
 import { inject } from "@angular/core";
 import { CanActivateFn, Router } from "@angular/router";
-import { Session } from "../../services/session";
+import { Session } from "@rose-app/core";
 
 export const adminGuard: CanActivateFn = () => {
   const session = inject(Session);

@@ -43,7 +43,7 @@ import {
 import { Popover } from "@openng/optimus-ui/popover";
 
 import { LanguageService, ThemeService } from "@rose-app/ui";
-import { Session } from "../../core/services/session";
+import { Session } from "@rose-app/core";
 import { userActions } from "../../features/auth/store/user.actions";
 import {
   selectFirstName,

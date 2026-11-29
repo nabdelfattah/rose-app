@@ -1,5 +1,5 @@
 import { createReducer, on } from "@ngrx/store";
-import { UserState } from "../models/user-state";
+import { UserState } from "@rose-app/core";
 import { userActions } from "./user.actions";
 
 // the logged-out state

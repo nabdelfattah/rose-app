@@ -1,9 +1,24 @@
 import { inject, Injectable } from "@angular/core";
 import { CookieService } from "ngx-cookie-service";
-import { UserState } from "../../features/auth/models/user-state";
 import { TOKEN_KEY, USER_KEY } from "../constants/storage-keys";
 
-type SavedUser = Omit<UserState, "isLoading">;
+export interface UserState {
+  id: string;
+  username: string;
+  email: string;
+  phone: string;
+  firstName: string;
+  lastName: string;
+  gender?: string;
+  role: string;
+  emailVerified: boolean | null;
+  phoneVerified: boolean | null;
+  token: string;
+  profilePhoto?: string;
+  isLoading: boolean;
+}
+
+export type SavedUser = Omit<UserState, "isLoading">;
 
 // Keeps the logged-in session in cookies.
 // No expiry date => session cookies, the browser removes them when it closes.

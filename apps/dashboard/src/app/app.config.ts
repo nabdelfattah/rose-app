@@ -9,7 +9,7 @@ import { provideEffects } from "@ngrx/effects";
 import { provideStore } from "@ngrx/store";
 import { provideStoreDevtools } from "@ngrx/store-devtools";
 import { provideHttpClient, withInterceptors } from "@angular/common/http";
-import { errorInterceptor } from "./core/interceptors/error.interceptor";
+import { errorInterceptor } from "@rose-app/core";
 
 export const appConfig: ApplicationConfig = {
   providers: [

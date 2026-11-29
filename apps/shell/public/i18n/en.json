@@ -478,6 +478,48 @@
     "server-error":{
       "wrong":"Oops, something went wrong!",
       "refresh":"Something unexpected happened, please refresh the page or try again shortly."
+    },
+    "overview": {
+      "total-products": "Total products",
+      "total-orders": "Total orders",
+      "total-categories": "Total categories",
+      "total-revenue": "Total revenue",
+      "egp": "EGP",
+      "all-categories": "All Categories",
+      "products-count": "{{count}} Products",
+      "orders-status": "Orders Status",
+      "status": {
+        "completed": "Completed",
+        "in-progress": "In progress",
+        "canceled": "Canceled"
+      },
+      "revenue": "Revenue",
+      "monthly": "Monthly",
+      "last-week": "Last Week",
+      "periods": {
+        "jan": "Jan",
+        "feb": "Feb",
+        "mar": "Mar",
+        "apr": "Apr",
+        "may": "May",
+        "jun": "Jun",
+        "jul": "Jul",
+        "aug": "Aug",
+        "sep": "Sep",
+        "oct": "Oct",
+        "nov": "Nov",
+        "dec": "Dec",
+        "sat": "Sat",
+        "sun": "Sun",
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri"
+      },
+      "top-selling": "Top Selling Products",
+      "sales": "Sales",
+      "low-stock": "Low Stock Products"
     }
   }
 }

@@ -2,30 +2,25 @@ import { HttpErrorResponse, HttpInterceptorFn } from "@angular/common/http";
 import { inject } from "@angular/core";
 import { Router } from "@angular/router";
 import { MessageService } from "@openng/optimus-ui/api";
-import { Store } from "@ngrx/store";
 import { catchError, throwError } from "rxjs";
-import { userActions } from "../../features/auth/store/user.actions";
-
-const AUTH_PATHS = [
-  "/login",
-  "/register",
-  "/forget-password",
-  "/check-email",
-  "/reset-password",
-];
+import { Session } from "../services/session";
+import { AUTH_PATHS } from "../constants/auth-paths";
 
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const messageService = inject(MessageService);
+  const session = inject(Session);
   const router = inject(Router);
-  const store = inject(Store);
-  const isAuthPage = AUTH_PATHS.some((path) => router.url.startsWith(path));
+  const isAuthPage = AUTH_PATHS.some((path: string) =>
+    router.url.startsWith(path),
+  );
 
   return next(req).pipe(
     catchError((err: HttpErrorResponse) => {
       // if unauthorized (token expired) log the user out and redirect to /login
       // (skipped on auth pages: a wrong password can also return 401)
       if (err.status === 401 && !isAuthPage) {
-        store.dispatch(userActions.logout());
+        session.clear();
+        router.navigateByUrl("/login");
       }
 
       messageService.add({

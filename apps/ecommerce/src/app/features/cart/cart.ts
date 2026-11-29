@@ -18,7 +18,7 @@ import {
 } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
 import { Button } from "@rose-app/ui";
-import { Session } from "../../core/services/session";
+import { Session } from "@rose-app/core";
 import { CartItemComponent } from "./components/cart-item/cart-item";
 import { CartSummaryComponent } from "./components/cart-summary/cart-summary";
 import { ProductsYouMayLike } from "./components/products-you-may-like/products-you-may-like";
@@ -93,7 +93,7 @@ export class Cart implements OnInit {
   // payment
   currentStep = signal<number>(1);
   isCheckout = signal<boolean>(false);
-  isCash = signal<boolean>(true)
+  isCash = signal<boolean>(true);
   paymentMethod = signal<"CASH_ON_DELIVERY" | "CREDIT_CARD">(
     "CASH_ON_DELIVERY",
   );
@@ -188,7 +188,7 @@ export class Cart implements OnInit {
     const payload: CreateOrderRequest = {
       addressId: this.selectedAddress().id,
       paymentMethod: this.paymentMethod(),
-      couponCode: this.appliedCoupon()?.code ?? '',
+      couponCode: this.appliedCoupon()?.code ?? "",
       notes: "",
     };
     this.store.dispatch(createOrder({ payload }));

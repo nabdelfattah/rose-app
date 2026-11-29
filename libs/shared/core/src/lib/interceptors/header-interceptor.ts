@@ -1,7 +1,7 @@
 import { HttpInterceptorFn } from "@angular/common/http";
 import { inject } from "@angular/core";
 import { Session } from "../services/session";
-import { Language } from "@rose-app/ui";
+import type { Language } from "@rose-app/ui";
 
 export const headerInterceptor: HttpInterceptorFn = (req, next) => {
   const session = inject(Session);

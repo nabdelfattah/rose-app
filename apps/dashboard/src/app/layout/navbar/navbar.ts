@@ -1,18 +1,16 @@
-import { LangButton, ThemeButtonComponent } from '@rose-app/ui';
-import { Component, inject } from '@angular/core';
-import { Breadcrumb } from './components/breadcrumb/breadcrumb';
-import { UserMenu } from '../../shared/components/user-menu/user-menu';
-import { Session } from '../../core/services/session';
-
+import { LangButton, ThemeButtonComponent } from "@rose-app/ui";
+import { Component, inject } from "@angular/core";
+import { Breadcrumb } from "./components/breadcrumb/breadcrumb";
+import { UserMenu } from "../../shared/components/user-menu/user-menu";
+import { Session } from "@rose-app/core";
 
 @Component({
-  selector: 'app-navbar',
+  selector: "app-navbar",
   imports: [Breadcrumb, UserMenu, ThemeButtonComponent, LangButton],
-  templateUrl: './navbar.html',
-  styleUrl: './navbar.css'
+  templateUrl: "./navbar.html",
+  styleUrl: "./navbar.css",
 })
-export class Navbar{
-
+export class Navbar {
   private readonly session = inject(Session);
 
   readonly user = this.session.getUser();

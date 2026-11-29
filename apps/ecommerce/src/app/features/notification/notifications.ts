@@ -11,7 +11,7 @@ import {
   LucideTrash,
 } from "@lucide/angular";
 
-import { Session } from "../../core/services/session";
+import { Session } from "@rose-app/core";
 import { selectID } from "../auth/store/user.selector";
 import { Notification } from "./model/notifications";
 import { notificationsActions } from "./store/notifications.actions";

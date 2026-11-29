@@ -1,3 +1,4 @@
+import { errorInterceptor, headerInterceptor } from "@rose-app/core";
 import {
   ApplicationConfig,
   isDevMode,
@@ -19,9 +20,29 @@ import { provideStore } from "@ngrx/store";
 import { provideTranslateService } from "@ngx-translate/core";
 import { provideTranslateHttpLoader } from "@ngx-translate/http-loader";
 import { provideLucideConfig } from "@lucide/angular";
+import {
+  withFetch,
+  withInterceptors,
+  provideHttpClient,
+} from "@angular/common/http";
+import {
+  ngxSpinnerInterceptor,
+  provideNgxSpinnerHttpConfig,
+} from "ngx-spinner";
+import { MessageService } from "@openng/optimus-ui/api";
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    provideHttpClient(
+      withFetch(),
+      withInterceptors([
+        headerInterceptor,
+        errorInterceptor,
+        ngxSpinnerInterceptor,
+      ]),
+    ),
+    provideNgxSpinnerHttpConfig({ spinner: { type: "ball-scale-multiple" } }),
+    MessageService,
     provideClientHydration(withEventReplay()),
     provideBrowserGlobalErrorListeners(),
     provideRouter(appRoutes, withComponentInputBinding()),

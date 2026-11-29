@@ -14,7 +14,7 @@ import {
   LucideMenu,
   LucideX,
 } from "@lucide/angular";
-import { Session } from "../../../core/services/session";
+import { Session } from "@rose-app/core";
 import { TranslatePipe } from "@ngx-translate/core";
 
 @Component({
@@ -26,7 +26,7 @@ import { TranslatePipe } from "@ngx-translate/core";
     LucideEllipsisVertical,
     LucideMenu,
     LucideX,
-    TranslatePipe
+    TranslatePipe,
   ],
   templateUrl: "./user-menu.html",
   styleUrl: "./user-menu.css",

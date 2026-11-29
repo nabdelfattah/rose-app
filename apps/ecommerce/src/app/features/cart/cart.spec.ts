@@ -10,7 +10,7 @@ import { Observable, of } from "rxjs";
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { Cart } from "./cart";
 import { CartActions } from "./store/cart.actions";
-import { Session } from "../../core/services/session";
+import { Session } from "@rose-app/core";
 import {
   selectAppliedCoupon,
   selectCartDiscount,
@@ -240,5 +240,4 @@ describe("Cart", () => {
       }),
     );
   });
-
 });
