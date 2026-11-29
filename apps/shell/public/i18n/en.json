@@ -452,32 +452,32 @@
       "label": "Status"
     }
   },
-  "dashboard":{
-    "sidebar":{
-      "preview":"Preview Website",
-      "dashboard":"Dashboard",
-      "overview":"Overview",
-      "categories":"Categories",
-      "occasions":"Occasions",
-      "products":"Products",
-      "account":"Account"
+  "dashboard": {
+    "sidebar": {
+      "preview": "Preview Website",
+      "dashboard": "Dashboard",
+      "overview": "Overview",
+      "categories": "Categories",
+      "occasions": "Occasions",
+      "products": "Products",
+      "account": "Account"
     },
-    "user-menu":{
-      "profile":"Profile",
-      "logout":"Logout"
+    "user-menu": {
+      "profile": "Profile",
+      "logout": "Logout"
     },
-    "not-found":{
-      "not-exist":"This page does not exist.",
-      "sure":"We couldn’t find the page your are looking for, please make sure you are in the right path."
+    "not-found": {
+      "not-exist": "This page does not exist.",
+      "sure": "We couldn’t find the page your are looking for, please make sure you are in the right path."
     },
-    "unauthorized":{
-      "not-authorized":"You are not authorized to access this page.",
-      "contact":"If you think this is wrong, please contact the support.",
-      "go-home":"Go To Homepage"
+    "unauthorized": {
+      "not-authorized": "You are not authorized to access this page.",
+      "contact": "If you think this is wrong, please contact the support.",
+      "go-home": "Go To Homepage"
     },
-    "server-error":{
-      "wrong":"Oops, something went wrong!",
-      "refresh":"Something unexpected happened, please refresh the page or try again shortly."
+    "server-error": {
+      "wrong": "Oops, something went wrong!",
+      "refresh": "Something unexpected happened, please refresh the page or try again shortly."
     },
     "overview": {
       "total-products": "Total products",
@@ -520,6 +520,20 @@
       "top-selling": "Top Selling Products",
       "sales": "Sales",
       "low-stock": "Low Stock Products"
+    },
+    "table": {
+      "search-placeholder": "Search...",
+      "no-data": "No records found",
+      "no-data-desc": "There are no entries to display at this time.",
+      "loading": "Loading data...",
+      "actions": "Actions",
+      "edit": "Edit",
+      "delete": "Delete",
+      "view": "View",
+      "showing": "Showing",
+      "to": "to",
+      "of": "of",
+      "results": "results"
     }
   }
 }

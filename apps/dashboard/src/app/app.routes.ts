@@ -1,10 +1,16 @@
 import { Route } from "@angular/router";
+import { provideHttpClient, withInterceptors } from "@angular/common/http";
 import { adminGuard } from "./core/guards/admin-gaurd/admin-guard";
+import { authInterceptor } from "./core/interceptors/auth.interceptor";
+import { errorInterceptor } from "./core/interceptors/error.interceptor";
 
 export const appRoutes: Route[] = [
   {
     path: "",
     canActivate: [adminGuard],
+    providers: [
+      provideHttpClient(withInterceptors([authInterceptor, errorInterceptor])),
+    ],
     loadComponent: () =>
       import("./layout/main-layout/main-layout").then((c) => c.MainLayout),
     data: { breadcrumb: "dashboard.sidebar.dashboard" },

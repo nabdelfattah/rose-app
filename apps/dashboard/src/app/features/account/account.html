@@ -1,1 +1,33 @@
-<p>account works!</p>
+<div class="w-full max-w-5xl mx-auto">
+
+  <!-- Page Header -->
+  <div class="mb-6">
+    <h1 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50">
+      {{ (currentView() === 'profile' ? 'account.title' : 'account.password.title') | translate }}
+    </h1>
+  </div>
+
+  <!-- Main Card -->
+  <div class="rounded-2xl border border-zinc-200 dark:border-[#3e4048] bg-white dark:bg-[#202124] shadow-sm p-6 sm:p-8">
+    @if (currentView() === 'profile') {
+    <app-profile
+      (deleteAccountRequested)="onDeleteAccountRequested()"
+      (changePasswordRequested)="showPasswordView()"
+    ></app-profile>
+    } @else {
+    <app-change-password
+      (backRequested)="showProfileView()"
+    ></app-change-password>
+    }
+  </div>
+
+</div>
+
+<!-- Delete Confirmation Modal -->
+@if (showDeleteModal()) {
+<app-delete-modal
+  [deleting]="deleting()"
+  (cancelled)="onDeleteCancelled()"
+  (confirmed)="onDeleteConfirmed()"
+></app-delete-modal>
+}
