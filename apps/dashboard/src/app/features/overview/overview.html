@@ -121,13 +121,12 @@
       <div
         class="flex items-center gap-6 sm:gap-10 lg:w-full lg:flex-col lg:gap-11"
       >
-        <div class="relative -m-4 size-50.5 shrink-0" dir="ltr">
+        <div class="relative size-42.5 shrink-0" dir="ltr">
           <p-chart
             type="doughnut"
             class="absolute inset-0 block"
-            [plugins]="ordersChartPlugins"
             [data]="ordersChartData()"
-            [options]="ordersChartOptions()"
+            [options]="ordersChartOptions"
             [ariaLabel]="'dashboard.overview.orders-status' | translate"
           />
         </div>
@@ -182,7 +181,7 @@
           type="line"
           class="absolute inset-0 block h-full"
           [data]="revenueChartData()"
-          [options]="revenueChartOptions()"
+          [options]="revenueChartOptions"
           [ariaLabel]="'dashboard.overview.revenue' | translate"
         />
       </div>
