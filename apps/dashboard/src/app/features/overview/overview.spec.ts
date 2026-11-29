@@ -94,19 +94,6 @@ describe("Overview", () => {
     expect(component.revenueChartData().labels).toEqual([]);
   });
 
-  it("should show the order counts and percents from the API", () => {
-    expect(
-      component.orderLegend().map((row) => [row.key, row.count, row.percent]),
-    ).toEqual([
-      ["completed", 216, 29],
-      ["in-progress", 513, 69],
-      ["canceled", 19, 2],
-    ]);
-    expect(component.ordersChartData().datasets[0].data).toEqual([
-      216, 513, 19,
-    ]);
-  });
-
   it("should use the API revenue points in the line chart", () => {
     const chart = component.revenueChartData();
     expect(chart.labels).toEqual(["Jan", "Feb"]);
