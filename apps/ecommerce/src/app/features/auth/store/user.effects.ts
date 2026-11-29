@@ -3,7 +3,7 @@ import { AuthService } from "@nabdelfattah/ngx-iam-auth";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { catchError, EMPTY, map, of, switchMap, tap } from "rxjs";
 import { userActions } from "./user.actions";
-import { Session } from "../../../core/services/session";
+import { Session } from "@rose-app/core";
 import { MessageService } from "@openng/optimus-ui/api";
 import { Router } from "@angular/router";
 
@@ -44,7 +44,8 @@ export const verifyUserEmail = createEffect(
               ? of(userActions.verifyEmailSuccessfully())
               : of(
                   userActions.verifyEmailFailed({
-                    error: response.message || 'Failed to send verification code',
+                    error:
+                      response.message || "Failed to send verification code",
                   }),
                 ),
           ),
@@ -54,7 +55,7 @@ export const verifyUserEmail = createEffect(
                 error:
                   err?.error?.message ??
                   err?.message ??
-                  'Failed to send verification code',
+                  "Failed to send verification code",
               }),
             ),
           ),
@@ -75,7 +76,7 @@ export const confirmUserEmail = createEffect(
               ? of(userActions.confirmEmailSuccessfully())
               : of(
                   userActions.confirmEmailFailed({
-                    error: response.message || 'Invalid verification code',
+                    error: response.message || "Invalid verification code",
                   }),
                 ),
           ),
@@ -85,7 +86,7 @@ export const confirmUserEmail = createEffect(
                 error:
                   err?.error?.message ??
                   err?.message ??
-                  'Failed to verify code',
+                  "Failed to verify code",
               }),
             ),
           ),

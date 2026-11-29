@@ -25,7 +25,7 @@ import {
   LucideChevronDown,
 } from '@lucide/angular';
 import { AccountService } from '../../account.service';
-import { Session } from '../../../../core/services/session';
+import { Session } from '@rose-app/core';
 import { UserProfile, UpdateProfilePayload } from '../../account.model';
 
 @Component({

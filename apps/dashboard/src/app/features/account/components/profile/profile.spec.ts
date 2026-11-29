@@ -3,7 +3,7 @@ import { of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 import { Profile } from './profile';
 import { AccountService } from '../../account.service';
-import { Session } from '../../../../core/services/session';
+import { Session } from '@rose-app/core';
 import { MessageService } from '@openng/optimus-ui/api';
 import { provideTranslateService } from '@ngx-translate/core';
 import { ProfileResponse } from '../../account.model';

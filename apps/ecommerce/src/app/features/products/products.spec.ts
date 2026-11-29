@@ -576,28 +576,48 @@ describe("Products", () => {
 
   // Min Price
   describe("onMinPriceChange", () => {
+    let input: HTMLInputElement;
+    beforeEach(() => (input = document.createElement("input")));
+
     it("should set minimum price as a number", () => {
-      component.onMinPriceChange("200");
+      component.onMinPriceChange("200", input);
       expect(component.minPrice()).toBe(200);
+      expect(input.value).toBe("200");
+    });
+
+    it("should clamp a negative minimum price to 0", () => {
+      component.onMinPriceChange("-50", input);
+      expect(component.minPrice()).toBe(0);
+      expect(input.value).toBe("0");
     });
 
     it("should set minimum price to null when input is empty", () => {
       component.minPrice.set(200);
-      component.onMinPriceChange("");
+      component.onMinPriceChange("", input);
       expect(component.minPrice()).toBeNull();
     });
   });
 
   // Max Price
   describe("onMaxPriceChange", () => {
+    let input: HTMLInputElement;
+    beforeEach(() => (input = document.createElement("input")));
+
     it("should set maximum price as a number", () => {
-      component.onMaxPriceChange("1000");
+      component.onMaxPriceChange("1000", input);
       expect(component.maxPrice()).toBe(1000);
+      expect(input.value).toBe("1000");
+    });
+
+    it("should cap the maximum price at 1,000,000", () => {
+      component.onMaxPriceChange("5000000", input);
+      expect(component.maxPrice()).toBe(1000000);
+      expect(input.value).toBe("1000000");
     });
 
     it("should set maximum price to null when input is empty", () => {
       component.maxPrice.set(1000);
-      component.onMaxPriceChange("");
+      component.onMaxPriceChange("", input);
       expect(component.maxPrice()).toBeNull();
     });
   });

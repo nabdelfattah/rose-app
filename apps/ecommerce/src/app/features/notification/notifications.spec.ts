@@ -17,7 +17,7 @@ import {
   selectUnreadNotificationsCount,
 } from "./store/notifications.selector";
 import { selectID } from "../auth/store/user.selector";
-import { Session } from "../../core/services/session";
+import { Session } from "@rose-app/core";
 
 class MockTranslateLoader implements TranslateLoader {
   getTranslation(): Observable<TranslationObject> {

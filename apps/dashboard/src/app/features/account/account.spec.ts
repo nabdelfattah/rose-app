@@ -6,7 +6,7 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { MessageService } from '@openng/optimus-ui/api';
 import { Account } from './account';
 import { AccountService } from './account.service';
-import { Session } from '../../core/services/session';
+import { Session } from '@rose-app/core';
 
 describe('Account', () => {
   let component: Account;

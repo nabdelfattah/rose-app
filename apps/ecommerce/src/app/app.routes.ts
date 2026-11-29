@@ -1,9 +1,8 @@
 import { Route } from "@angular/router";
-import { provideHttpClient, withInterceptors } from "@angular/common/http";
 import { AuthService, provideIamAuth } from "@nabdelfattah/ngx-iam-auth";
 import { provideState } from "@ngrx/store";
 import { provideEffects } from "@ngrx/effects";
-import { ConfirmationService, MessageService } from "@openng/optimus-ui/api";
+import { ConfirmationService } from "@openng/optimus-ui/api";
 import { provideTranslateService } from "@ngx-translate/core";
 import { provideTranslateHttpLoader } from "@ngx-translate/http-loader";
 import { LanguageService } from "@rose-app/ui";
@@ -13,8 +12,6 @@ import { AuthLayout } from "./layout/auth-layout/auth-layout";
 import { EcommerceRoot } from "./layout/ecommerce-root/ecommerce-root";
 import { authGuard } from "./core/guards/auth-guard";
 import { guestGuard } from "./core/guards/guest-guard";
-import { headerInterceptor } from "./core/interceptors/header-interceptor";
-import { errorInterceptor } from "./core/interceptors/error-interceptor";
 import { userReducer } from "./features/auth/store/user.reducer";
 import * as userEffects from "./features/auth/store/user.effects";
 import { productsReducer } from "./features/products/store/products.reducer";
@@ -25,10 +22,6 @@ import { cartReducer } from "./features/cart/store/cart.reducer";
 import * as cartEffects from "./features/cart/store/cart.effects";
 import * as notificationsEffect from "./features/notification/store/notifications.effects";
 import { CartService } from "./features/cart/service/cart.service";
-import {
-  ngxSpinnerInterceptor,
-  provideNgxSpinnerHttpConfig,
-} from "ngx-spinner";
 import { environment } from "../environments/environment";
 import { wishlistReducer } from "./features/wishlist/store/wishlist.reducer";
 import { WishlistService } from "./features/wishlist/services/wishlist.service";
@@ -48,20 +41,14 @@ export const appRoutes: Route[] = [
     component: EcommerceRoot,
     // every provider from ecommerce needs to live here to work both inside the shell and ecommerce.
     providers: [
-      provideHttpClient(
-        withInterceptors([
-          errorInterceptor,
-          headerInterceptor,
-          ngxSpinnerInterceptor,
-        ]),
-      ),
-      provideNgxSpinnerHttpConfig({ spinner: { type: "ball-scale-multiple" } }),
+      // HttpClient, interceptors, spinner config and MessageService come from the root
+      // (shell app.config, or ecommerce app.config when standalone). Don't provide them here,
+      // or this route gets its own copies that bypass the shared interceptors / toast.
       provideIamAuth({
         baseUrl: environment.baseUrl,
       }),
-      // Providing AuthService here creates it in this route's injector, so it uses the HttpClient + interceptors above.
+      // AuthService needs the IAM config provided above.
       AuthService,
-      // Their endpoints need the token from headerInterceptor.
       ReviewsService,
       WishlistService,
       AccountService,
@@ -85,7 +72,6 @@ export const appRoutes: Route[] = [
       provideEffects(notificationsEffect),
       CartService,
       AddressService,
-      MessageService,
       // Translation
       provideTranslateService({
         loader: provideTranslateHttpLoader({

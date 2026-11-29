@@ -1,7 +1,7 @@
 import { inject, PLATFORM_ID } from "@angular/core";
 import { isPlatformBrowser } from "@angular/common";
 import { CanActivateFn, Router } from "@angular/router";
-import { Session } from "../services/session";
+import { Session } from "@rose-app/core";
 
 export const guestGuard: CanActivateFn = () => {
   const router = inject(Router);

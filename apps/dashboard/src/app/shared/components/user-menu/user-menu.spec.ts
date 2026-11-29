@@ -1,8 +1,9 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { provideRouter, Router } from "@angular/router";
 import { UserMenu } from "./user-menu";
-import { Session } from "../../../core/services/session";
+import { Session } from "@rose-app/core";
 import { Component } from "@angular/core";
+import { provideTranslateService } from "@ngx-translate/core";
 
 @Component({
   template: "",
@@ -25,6 +26,8 @@ describe("UserMenu", () => {
       providers: [
         provideRouter([{ path: "login", component: DummyComponent }]),
         { provide: Session, useValue: sessionMock },
+        // the html uses the translate pipe
+        provideTranslateService(),
       ],
     }).compileComponents();
 

@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideTranslateService } from '@ngx-translate/core';
 import { ServerError } from './server-error';
 
 describe('ServerError', () => {
@@ -7,7 +8,8 @@ describe('ServerError', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ServerError]
+      imports: [ServerError],
+      providers: [provideTranslateService()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ServerError);

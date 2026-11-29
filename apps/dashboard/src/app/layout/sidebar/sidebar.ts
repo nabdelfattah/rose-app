@@ -8,7 +8,7 @@ import {
   LucidePackage,
 } from "@lucide/angular";
 import { UserMenu } from "../../shared/components/user-menu/user-menu";
-import { Session } from "../../core/services/session";
+import { Session } from "@rose-app/core";
 import { TranslatePipe } from "@ngx-translate/core";
 @Component({
   selector: "app-sidebar",
@@ -21,13 +21,12 @@ import { TranslatePipe } from "@ngx-translate/core";
     LucideClipboardList,
     LucideCalendarHeart,
     LucidePackage,
-    TranslatePipe
+    TranslatePipe,
   ],
   templateUrl: "./sidebar.html",
   styleUrl: "./sidebar.css",
 })
 export class Sidebar {
-
   private readonly session = inject(Session);
 
   readonly user = this.session.getUser();

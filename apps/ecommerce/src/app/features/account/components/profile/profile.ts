@@ -6,24 +6,29 @@ import {
   signal,
   output,
   DestroyRef,
-} from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { switchMap, map } from 'rxjs';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { MessageService } from '@openng/optimus-ui/api';
+} from "@angular/core";
+import {
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from "@angular/forms";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import { switchMap, map } from "rxjs";
+import { TranslatePipe, TranslateService } from "@ngx-translate/core";
+import { MessageService } from "@openng/optimus-ui/api";
 import {
   LucideCamera,
   LucideTrash2,
   LucideLoaderCircle,
   LucideChevronDown,
-} from '@lucide/angular';
-import { AccountService } from '../../service/account.service';
-import { UserProfile, UpdateProfilePayload } from '../../model/account.model';
-import { Session } from '../../../../core/services/session';
+} from "@lucide/angular";
+import { AccountService } from "../../service/account.service";
+import { UserProfile, UpdateProfilePayload } from "../../model/account.model";
+import { Session } from "@rose-app/core";
 
 @Component({
-  selector: 'app-profile',
+  selector: "app-profile",
   standalone: true,
   imports: [
     ReactiveFormsModule,
@@ -33,8 +38,8 @@ import { Session } from '../../../../core/services/session';
     LucideLoaderCircle,
     LucideChevronDown,
   ],
-  templateUrl: './profile.html',
-  styleUrl: './profile.css',
+  templateUrl: "./profile.html",
+  styleUrl: "./profile.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Profile implements OnInit {
@@ -54,17 +59,20 @@ export class Profile implements OnInit {
   readonly photoUrl = signal<string | null>(null);
 
   readonly profileForm = new FormGroup({
-    firstName: new FormControl('', {
+    firstName: new FormControl("", {
       nonNullable: true,
       validators: [Validators.required],
     }),
-    lastName: new FormControl('', {
+    lastName: new FormControl("", {
       nonNullable: true,
       validators: [Validators.required],
     }),
-    email: new FormControl({ value: '', disabled: true }, { nonNullable: true }),
-    phone: new FormControl('', { nonNullable: true }),
-    gender: new FormControl<'MALE' | 'FEMALE' | ''>('', { nonNullable: true }),
+    email: new FormControl(
+      { value: "", disabled: true },
+      { nonNullable: true },
+    ),
+    phone: new FormControl("", { nonNullable: true }),
+    gender: new FormControl<"MALE" | "FEMALE" | "">("", { nonNullable: true }),
   });
 
   ngOnInit(): void {
@@ -82,20 +90,25 @@ export class Profile implements OnInit {
           this.profile.set(user);
           this.photoUrl.set(user.photo ?? null);
           this.profileForm.patchValue({
-            firstName: user.firstName || '',
-            lastName: user.lastName || '',
-            email: user.email || '',
-            phone: user.phone || '',
-            gender: (user.gender === 'MALE' || user.gender === 'FEMALE') ? user.gender : '',
+            firstName: user.firstName || "",
+            lastName: user.lastName || "",
+            email: user.email || "",
+            phone: user.phone || "",
+            gender:
+              user.gender === "MALE" || user.gender === "FEMALE"
+                ? user.gender
+                : "",
           });
           this.loading.set(false);
         },
         error: (err) => {
           this.loading.set(false);
           this.messageService.add({
-            severity: 'error',
-            summary: 'Error',
-            detail: err?.error?.message ?? this.translateService.instant('account.profile.error'),
+            severity: "error",
+            summary: "Error",
+            detail:
+              err?.error?.message ??
+              this.translateService.instant("account.profile.error"),
           });
         },
       });
@@ -106,26 +119,30 @@ export class Profile implements OnInit {
     if (!input.files || input.files.length === 0) return;
 
     const file = input.files[0];
-    const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+    const allowedTypes = ["image/jpeg", "image/png", "image/gif", "image/webp"];
 
     if (!allowedTypes.includes(file.type)) {
       this.messageService.add({
-        severity: 'error',
-        summary: 'Error',
-        detail: this.translateService.instant('account.profile.photo.typeError'),
+        severity: "error",
+        summary: "Error",
+        detail: this.translateService.instant(
+          "account.profile.photo.typeError",
+        ),
       });
-      input.value = '';
+      input.value = "";
       return;
     }
 
     const maxSize = 5 * 1024 * 1024; // 5MB
     if (file.size > maxSize) {
       this.messageService.add({
-        severity: 'error',
-        summary: 'Error',
-        detail: this.translateService.instant('account.profile.photo.sizeError'),
+        severity: "error",
+        summary: "Error",
+        detail: this.translateService.instant(
+          "account.profile.photo.sizeError",
+        ),
       });
-      input.value = '';
+      input.value = "";
       return;
     }
 
@@ -134,11 +151,13 @@ export class Profile implements OnInit {
       .uploadPhoto(file)
       .pipe(
         switchMap((res) =>
-          this.accountService.updateProfile({ photo: res.payload.url }).pipe(
-            map((updateRes) => ({ uploadUrl: res.payload.url, updateRes }))
-          )
+          this.accountService
+            .updateProfile({ photo: res.payload.url })
+            .pipe(
+              map((updateRes) => ({ uploadUrl: res.payload.url, updateRes })),
+            ),
         ),
-        takeUntilDestroyed(this.destroyRef)
+        takeUntilDestroyed(this.destroyRef),
       )
       .subscribe({
         next: ({ uploadUrl, updateRes }) => {
@@ -156,27 +175,31 @@ export class Profile implements OnInit {
           }
 
           this.messageService.add({
-            severity: 'success',
-            summary: 'Success',
-            detail: this.translateService.instant('account.profile.photo.uploadSuccess'),
+            severity: "success",
+            summary: "Success",
+            detail: this.translateService.instant(
+              "account.profile.photo.uploadSuccess",
+            ),
           });
-          input.value = '';
+          input.value = "";
         },
         error: (err) => {
           this.uploading.set(false);
-          input.value = '';
+          input.value = "";
           this.messageService.add({
-            severity: 'error',
-            summary: 'Error',
+            severity: "error",
+            summary: "Error",
             detail:
               err?.error?.message ??
-              this.translateService.instant('account.profile.photo.uploadError'),
+              this.translateService.instant(
+                "account.profile.photo.uploadError",
+              ),
           });
         },
       });
   }
 
-  selectGender(val: 'MALE' | 'FEMALE'): void {
+  selectGender(val: "MALE" | "FEMALE"): void {
     this.profileForm.controls.gender.setValue(val);
     this.profileForm.controls.gender.markAsDirty();
     this.isGenderDropdownOpen.set(false);
@@ -218,24 +241,26 @@ export class Profile implements OnInit {
               ...currentSession,
               firstName: updatedUser.firstName,
               lastName: updatedUser.lastName,
-              phone: updatedUser.phone ?? '',
+              phone: updatedUser.phone ?? "",
               profilePhoto: updatedUser.photo ?? currentSession.profilePhoto,
               ...(raw.gender ? { gender: raw.gender } : {}),
             });
           }
 
           this.messageService.add({
-            severity: 'success',
-            summary: 'Success',
-            detail: this.translateService.instant('account.profile.success'),
+            severity: "success",
+            summary: "Success",
+            detail: this.translateService.instant("account.profile.success"),
           });
         },
         error: (err) => {
           this.saving.set(false);
           this.messageService.add({
-            severity: 'error',
-            summary: 'Error',
-            detail: err?.error?.message ?? this.translateService.instant('account.profile.error'),
+            severity: "error",
+            summary: "Error",
+            detail:
+              err?.error?.message ??
+              this.translateService.instant("account.profile.error"),
           });
         },
       });
@@ -246,9 +271,9 @@ export class Profile implements OnInit {
   }
 
   getInitials(): string {
-    const fn = this.profile()?.firstName || '';
-    const ln = this.profile()?.lastName || '';
-    const initial = (fn[0] || '') + (ln[0] || '');
-    return initial.toUpperCase() || 'U';
+    const fn = this.profile()?.firstName || "";
+    const ln = this.profile()?.lastName || "";
+    const initial = (fn[0] || "") + (ln[0] || "");
+    return initial.toUpperCase() || "U";
   }
 }

@@ -452,32 +452,74 @@
       "label": "Status"
     }
   },
-  "dashboard":{
-    "sidebar":{
-      "preview":"Preview Website",
-      "dashboard":"Dashboard",
-      "overview":"Overview",
-      "categories":"Categories",
-      "occasions":"Occasions",
-      "products":"Products",
-      "account":"Account"
+  "dashboard": {
+    "sidebar": {
+      "preview": "Preview Website",
+      "dashboard": "Dashboard",
+      "overview": "Overview",
+      "categories": "Categories",
+      "occasions": "Occasions",
+      "products": "Products",
+      "account": "Account"
     },
-    "user-menu":{
-      "profile":"Profile",
-      "logout":"Logout"
+    "user-menu": {
+      "profile": "Profile",
+      "logout": "Logout"
     },
-    "not-found":{
-      "not-exist":"This page does not exist.",
-      "sure":"We couldn’t find the page your are looking for, please make sure you are in the right path."
+    "not-found": {
+      "not-exist": "This page does not exist.",
+      "sure": "We couldn’t find the page your are looking for, please make sure you are in the right path."
     },
-    "unauthorized":{
-      "not-authorized":"You are not authorized to access this page.",
-      "contact":"If you think this is wrong, please contact the support.",
-      "go-home":"Go To Homepage"
+    "unauthorized": {
+      "not-authorized": "You are not authorized to access this page.",
+      "contact": "If you think this is wrong, please contact the support.",
+      "go-home": "Go To Homepage"
     },
-    "server-error":{
-      "wrong":"Oops, something went wrong!",
-      "refresh":"Something unexpected happened, please refresh the page or try again shortly."
+    "server-error": {
+      "wrong": "Oops, something went wrong!",
+      "refresh": "Something unexpected happened, please refresh the page or try again shortly."
+    },
+    "overview": {
+      "total-products": "Total products",
+      "total-orders": "Total orders",
+      "total-categories": "Total categories",
+      "total-revenue": "Total revenue",
+      "egp": "EGP",
+      "all-categories": "All Categories",
+      "products-count": "{{count}} Products",
+      "orders-status": "Orders Status",
+      "status": {
+        "completed": "Completed",
+        "in-progress": "In progress",
+        "canceled": "Canceled"
+      },
+      "revenue": "Revenue",
+      "monthly": "Monthly",
+      "last-week": "Last Week",
+      "periods": {
+        "jan": "Jan",
+        "feb": "Feb",
+        "mar": "Mar",
+        "apr": "Apr",
+        "may": "May",
+        "jun": "Jun",
+        "jul": "Jul",
+        "aug": "Aug",
+        "sep": "Sep",
+        "oct": "Oct",
+        "nov": "Nov",
+        "dec": "Dec",
+        "sat": "Sat",
+        "sun": "Sun",
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri"
+      },
+      "top-selling": "Top Selling Products",
+      "sales": "Sales",
+      "low-stock": "Low Stock Products"
     },
     "table": {
       "search-placeholder": "Search...",

@@ -26,11 +26,11 @@ export default withNativeFederation({
     'rxjs/fetch',
     'rxjs/testing',
     'rxjs/webSocket',
-    // remove this line if you install optimus chart
-    '@openng/optimus-ui/chart',
-   // خلي كل app يضم نسخة من المكتبة داخل الـ bundle بتاعه
+
+    // bundle them in each app
     '@rose-app/ui',
-    // Add further packages you don't need at runtime
+    '@rose-app/core',
+   
   ],
 
   // Please read our FAQ about sharing libs:

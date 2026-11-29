@@ -7,7 +7,7 @@ import {
   ForgetPasswordPayload,
   ResetPasswordPayload,
 } from "../models/payloads";
-import { UserState } from "../models/user-state";
+import { UserState } from "@rose-app/core";
 
 export const userActions = createActionGroup({
   source: "User",
