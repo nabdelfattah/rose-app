@@ -22,7 +22,6 @@ import { cartReducer } from "./features/cart/store/cart.reducer";
 import * as cartEffects from "./features/cart/store/cart.effects";
 import * as notificationsEffect from "./features/notification/store/notifications.effects";
 import { CartService } from "./features/cart/service/cart.service";
-import { provideNgxSpinnerHttpConfig } from "ngx-spinner";
 import { environment } from "../environments/environment";
 import { wishlistReducer } from "./features/wishlist/store/wishlist.reducer";
 import { WishlistService } from "./features/wishlist/services/wishlist.service";
@@ -42,20 +41,14 @@ export const appRoutes: Route[] = [
     component: EcommerceRoot,
     // every provider from ecommerce needs to live here to work both inside the shell and ecommerce.
     providers: [
-      // provideHttpClient(
-      //   withInterceptors([
-      //     errorInterceptor,
-      //     headerInterceptor,
-      //     ngxSpinnerInterceptor,
-      //   ]),
-      // ),
-      provideNgxSpinnerHttpConfig({ spinner: { type: "ball-scale-multiple" } }),
+      // HttpClient, interceptors, spinner config and MessageService come from the root
+      // (shell app.config, or ecommerce app.config when standalone). Don't provide them here,
+      // or this route gets its own copies that bypass the shared interceptors / toast.
       provideIamAuth({
         baseUrl: environment.baseUrl,
       }),
-      // Providing AuthService here creates it in this route's injector, so it uses the HttpClient + interceptors above.
+      // AuthService needs the IAM config provided above.
       AuthService,
-      // Their endpoints need the token from headerInterceptor.
       ReviewsService,
       WishlistService,
       AccountService,

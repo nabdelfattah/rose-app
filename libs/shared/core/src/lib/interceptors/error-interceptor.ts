@@ -23,6 +23,11 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
         router.navigateByUrl("/login");
       }
 
+      // server errors inside the dashboard open its server-error page
+      if (err.status >= 500 && router.url.startsWith("/dashboard")) {
+        router.navigateByUrl("/dashboard/server-error");
+      }
+
       messageService.add({
         severity: "error",
         detail: err.error?.message ?? "Something went wrong!",

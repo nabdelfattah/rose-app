@@ -1,12 +1,10 @@
 import { Component, inject, OnInit } from "@angular/core";
 import { RouterOutlet } from "@angular/router";
-import { Toast } from "@openng/optimus-ui/toast";
-import { NgxSpinnerComponent } from "ngx-spinner";
 import { Store } from "@ngrx/store";
 import { Session } from "@rose-app/core";
 import { CartActions } from "../../features/cart/store/cart.actions";
 
-// Root of every ecommerce page. lives on the parent route (not in App) so the toast shares the route's MessageService.
+// Root of every ecommerce page (the toast and spinner live in the App of the shell / standalone ecommerce).
 @Component({
   selector: "app-ecommerce-root",
   imports: [RouterOutlet],

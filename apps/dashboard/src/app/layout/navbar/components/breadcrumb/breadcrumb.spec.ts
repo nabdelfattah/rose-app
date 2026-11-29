@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { provideTranslateService } from '@ngx-translate/core';
 import { Breadcrumb } from './breadcrumb';
 
 describe('Breadcrumb', () => {
@@ -7,7 +9,9 @@ describe('Breadcrumb', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Breadcrumb]
+      imports: [Breadcrumb],
+      // BreadcrumbService needs Router + TranslateService
+      providers: [provideRouter([]), provideTranslateService()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Breadcrumb);

@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { provideTranslateService } from '@ngx-translate/core';
 import { Unauthorized } from './unauthorized';
 
 describe('Unauthorized', () => {
@@ -7,7 +9,9 @@ describe('Unauthorized', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Unauthorized]
+      imports: [Unauthorized],
+      // routerLink + translate pipe and LanguageService
+      providers: [provideRouter([]), provideTranslateService()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Unauthorized);

@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { provideRouter, RouterOutlet } from "@angular/router";
 import { By } from "@angular/platform-browser";
+import { MessageService } from "@openng/optimus-ui/api";
 import { App } from "./app";
 
 describe("App", () => {
@@ -9,7 +10,8 @@ describe("App", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter([])],
+      // App renders <p-toast>, which needs the MessageService from app.config
+      providers: [provideRouter([]), MessageService],
     }).compileComponents();
 
     fixture = TestBed.createComponent(App);
