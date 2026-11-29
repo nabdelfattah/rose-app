@@ -1,1 +1,267 @@
-<p>overview works!</p>
+<div class="flex flex-col gap-4 text-zinc-800 lg:gap-6">
+  <!-- ============================ Top section ============================ -->
+  <section
+    class="grid grid-cols-1 gap-4 lg:grid-cols-[490px_minmax(0,1fr)] lg:gap-6"
+  >
+    <!-- Statistics -->
+    <div class="grid grid-cols-2 gap-4 lg:rounded-2xl lg:bg-white lg:p-6">
+      <div
+        class="flex h-32.25 flex-col justify-between overflow-hidden rounded-2xl bg-maroon-50 p-4"
+      >
+        <svg
+          lucidePackage
+          class="size-8.75 text-maroon-600"
+          [strokeWidth]="1.5"
+        ></svg>
+        <div class="flex flex-col gap-1">
+          <p class="text-2xl font-semibold text-maroon-600">
+            {{ totals().totalProducts| number }}
+          </p>
+          <p class="text-base font-medium">
+            {{ 'dashboard.overview.total-products' | translate }}
+          </p>
+        </div>
+      </div>
+
+      <div
+        class="flex h-32.25 flex-col justify-between overflow-hidden rounded-2xl bg-blue-600/5 p-4"
+      >
+        <svg
+          lucideReceiptText
+          class="size-8.75 text-blue-600"
+          [strokeWidth]="1.5"
+        ></svg>
+        <div class="flex flex-col gap-1">
+          <p class="text-2xl font-semibold text-blue-600">
+            {{ totals().totalOrders| number }}
+          </p>
+          <p class="text-base font-medium">
+            {{ 'dashboard.overview.total-orders' | translate }}
+          </p>
+        </div>
+      </div>
+
+      <div
+        class="flex h-32.25 flex-col justify-between overflow-hidden rounded-2xl bg-[#753cbf]/5 p-4"
+      >
+        <svg
+          lucideClipboardList
+          class="size-8.75 text-[#753cbf]"
+          [strokeWidth]="1.5"
+        ></svg>
+        <div class="flex flex-col gap-1">
+          <p class="text-2xl font-semibold text-[#753cbf]">
+            {{ totals().totalCategories| number }}
+          </p>
+          <p class="text-base font-medium">
+            {{ 'dashboard.overview.total-categories' | translate }}
+          </p>
+        </div>
+      </div>
+
+      <div
+        class="flex h-32.25 flex-col justify-between overflow-hidden rounded-2xl bg-emerald-600/5 p-4"
+      >
+        <svg
+          lucideCircleDollarSign
+          class="size-8.75 text-emerald-600"
+          [strokeWidth]="1.5"
+        ></svg>
+        <div class="flex flex-col gap-1">
+          <p class="font-semibold text-emerald-600">
+            <span class="text-2xl">{{ totals().totalRevenue| number }}</span>
+            <span class="ms-1 text-sm font-medium"
+              >{{ 'dashboard.overview.egp' | translate }}</span
+            >
+          </p>
+          <p class="text-base font-medium">
+            {{ 'dashboard.overview.total-revenue' | translate }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- All categories -->
+    <div
+      class="flex h-83.75 flex-col gap-4 overflow-hidden rounded-2xl bg-white p-4 lg:h-81.5 lg:p-6"
+    >
+      <h2 class="text-2xl font-semibold whitespace-nowrap">
+        {{ 'dashboard.overview.all-categories' | translate }}
+      </h2>
+      <ul class="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto">
+        @for (category of categories(); track $index) {
+        <li
+          class="flex items-center justify-between gap-3 border-b border-zinc-100 pb-2.5"
+        >
+          <span class="truncate text-base">{{ category.title }}</span>
+          <span
+            class="shrink-0 rounded-md bg-zinc-100 px-2 py-1 text-sm font-medium"
+          >
+            {{ 'dashboard.overview.products-count' | translate: { count:
+            category.productCount} }}
+          </span>
+        </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================== Charts ============================== -->
+  <section
+    class="grid grid-cols-1 gap-4 lg:grid-cols-[276px_minmax(0,1fr)] lg:gap-6"
+  >
+    <!-- Orders status -->
+    <div
+      class="flex flex-col gap-6 rounded-2xl bg-white p-4 lg:h-95.25 lg:items-center lg:justify-between lg:gap-4"
+    >
+      <h2 class="text-2xl font-semibold whitespace-nowrap">
+        {{ 'dashboard.overview.orders-status' | translate }}
+      </h2>
+
+      <div
+        class="flex items-center gap-6 sm:gap-10 lg:w-full lg:flex-col lg:gap-4"
+      >
+        <!-- Donut -->
+        <div class="relative size-42.5 shrink-0" dir="ltr">
+          <svg
+            viewBox="0 0 100 100"
+            class="size-full"
+            role="img"
+            [attr.aria-label]="'dashboard.overview.orders-status' | translate"
+          >
+            @for (segment of donutSegments(); track segment.key) {
+            <circle
+              cx="50"
+              cy="50"
+              fill="none"
+              [attr.class]="segment.strokeClass"
+              [attr.r]="donutRadius"
+              [attr.stroke-width]="donutStroke"
+              [attr.stroke-dasharray]="segment.dashArray"
+              [attr.transform]="'rotate(' + segment.rotate + ' 50 50)'"
+            />
+            }
+          </svg>
+          @for (segment of donutSegments(); track segment.key) {
+          <span
+            class="absolute flex size-8 -translate-1/2 items-center justify-center rounded-full bg-white text-[10px] font-bold shadow-[0_0_4px_rgb(0_0_0/0.25)]"
+            [style.left.%]="segment.badgeX"
+            [style.top.%]="segment.badgeY"
+          >
+            {{ segment.percent }}%
+          </span>
+          }
+        </div>
+
+        <!-- Legend -->
+        <ul class="flex flex-1 flex-col gap-3.5 text-xs lg:w-full">
+          @for (status of orderLegend(); track status.key) {
+          <li class="flex items-center justify-between gap-2">
+            <span class="flex items-center gap-1.25 font-semibold">
+              <span
+                class="size-2.5 shrink-0 rounded-full"
+                [class]="status.dotClass"
+              ></span>
+              {{ 'dashboard.overview.status.' + status.key | translate }}
+            </span>
+            <span class="font-bold whitespace-nowrap"
+              >{{ status.count | number }} ({{ status.percent }}%)</span
+            >
+          </li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <!-- Revenue -->
+    <div class="flex h-95.25 flex-col gap-4 rounded-2xl bg-white p-4 lg:px-6">
+      <div class="flex items-center justify-between gap-4">
+        <h2 class="text-2xl font-semibold whitespace-nowrap">
+          {{ 'dashboard.overview.revenue' | translate }}
+        </h2>
+        <div class="flex gap-2 text-sm" role="tablist">
+          @for (period of revenuePeriods; track period) {
+          <button
+            type="button"
+            role="tab"
+            class="cursor-pointer transition"
+            [class]="revenuePeriod() === period ? 'font-semibold text-maroon-600' : 'text-zinc-400 hover:text-zinc-600'"
+            [attr.aria-selected]="revenuePeriod() === period"
+            (click)="setRevenuePeriod(period)"
+          >
+            {{ 'dashboard.overview.' + period | translate }}
+          </button>
+          }
+        </div>
+      </div>
+
+      <!-- Line chart (Optimus UI p-chart, chart.js) -->
+      <div class="relative min-h-0 flex-1" dir="ltr">
+        <p-chart
+          type="line"
+          class="absolute inset-0 block"
+          [data]="revenueChartData()"
+          [options]="revenueChartOptions()"
+          [ariaLabel]="'dashboard.overview.revenue' | translate"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== Bottom section ========================== -->
+  <section class="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-6">
+    <!-- Top selling -->
+    <div
+      class="flex h-110.75 flex-col gap-6 overflow-hidden rounded-2xl bg-white p-4 lg:p-6"
+    >
+      <h2 class="text-2xl font-semibold whitespace-nowrap">
+        {{ 'dashboard.overview.top-selling' | translate }}
+      </h2>
+      <ol class="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto">
+        @for (product of topSelling(); track $index; let i = $index) {
+        <li
+          class="flex items-center justify-between gap-3 rounded px-2.5 py-1.5"
+          [class]="rankRowClass(i)"
+        >
+          <span class="min-w-0 truncate">
+            <span class="text-base">{{ product.title }}</span>
+            <span class="ms-1 text-xs font-normal"
+              >({{ product.unitPrice| number }} {{ 'dashboard.overview.egp' |
+              translate }})</span
+            >
+          </span>
+          <span class="shrink-0 text-sm font-medium whitespace-nowrap">
+            <span class="font-bold">{{ product.totalSales| number }}</span>
+            {{ 'dashboard.overview.sales' | translate }}
+          </span>
+        </li>
+        }
+      </ol>
+    </div>
+
+    <!-- Low stock -->
+    <div
+      class="flex h-110.75 flex-col gap-6 overflow-hidden rounded-2xl bg-white p-4 lg:p-6"
+    >
+      <h2 class="text-2xl font-semibold whitespace-nowrap">
+        {{ 'dashboard.overview.low-stock' | translate }}
+      </h2>
+      <ul class="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto">
+        @for (product of lowStock(); track $index) {
+        <li
+          class="flex items-center justify-between gap-3 border-b border-zinc-100 pb-2.5"
+        >
+          <span class="truncate text-base">{{ product.title }}</span>
+          <span
+            class="shrink-0 text-sm font-medium"
+            [class.text-red-600]="product.stock <= criticalStock"
+          >
+            {{ 'dashboard.overview.products-count' | translate: { count:
+            product.stock } }}
+          </span>
+        </li>
+        }
+      </ul>
+    </div>
+  </section>
+</div>
