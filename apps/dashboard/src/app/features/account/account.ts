@@ -9,7 +9,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { MessageService } from '@openng/optimus-ui/api';
-import { Session } from '../../core/services/session';
+import { Session } from '@rose-app/core';
 import { AccountService } from './account.service';
 import { Profile } from './components/profile/profile';
 import { ChangePassword } from './components/change-password/change-password';
