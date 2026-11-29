@@ -478,6 +478,20 @@
     "server-error":{
       "wrong":"Oops, something went wrong!",
       "refresh":"Something unexpected happened, please refresh the page or try again shortly."
+    },
+    "table": {
+      "search-placeholder": "Search...",
+      "no-data": "No records found",
+      "no-data-desc": "There are no entries to display at this time.",
+      "loading": "Loading data...",
+      "actions": "Actions",
+      "edit": "Edit",
+      "delete": "Delete",
+      "view": "View",
+      "showing": "Showing",
+      "to": "to",
+      "of": "of",
+      "results": "results"
     }
   }
 }
