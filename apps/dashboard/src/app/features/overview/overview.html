@@ -112,45 +112,24 @@
   >
     <!-- Orders status -->
     <div
-      class="flex flex-col gap-6 rounded-2xl bg-white p-4 lg:h-95.25 lg:items-center lg:justify-between lg:gap-4"
+      class="flex flex-col gap-1 rounded-2xl bg-white p-4 lg:h-95.25 lg:items-center lg:justify-between lg:gap-8"
     >
       <h2 class="text-2xl font-semibold whitespace-nowrap">
         {{ 'dashboard.overview.orders-status' | translate }}
       </h2>
 
       <div
-        class="flex items-center gap-6 sm:gap-10 lg:w-full lg:flex-col lg:gap-4"
+        class="flex items-center gap-6 sm:gap-10 lg:w-full lg:flex-col lg:gap-11"
       >
-        <!-- Donut -->
-        <div class="relative size-42.5 shrink-0" dir="ltr">
-          <svg
-            viewBox="0 0 100 100"
-            class="size-full"
-            role="img"
-            [attr.aria-label]="'dashboard.overview.orders-status' | translate"
-          >
-            @for (segment of donutSegments(); track segment.key) {
-            <circle
-              cx="50"
-              cy="50"
-              fill="none"
-              [attr.class]="segment.strokeClass"
-              [attr.r]="donutRadius"
-              [attr.stroke-width]="donutStroke"
-              [attr.stroke-dasharray]="segment.dashArray"
-              [attr.transform]="'rotate(' + segment.rotate + ' 50 50)'"
-            />
-            }
-          </svg>
-          @for (segment of donutSegments(); track segment.key) {
-          <span
-            class="absolute flex size-8 -translate-1/2 items-center justify-center rounded-full bg-white text-[10px] font-bold shadow-[0_0_4px_rgb(0_0_0/0.25)]"
-            [style.left.%]="segment.badgeX"
-            [style.top.%]="segment.badgeY"
-          >
-            {{ segment.percent }}%
-          </span>
-          }
+        <div class="relative -m-4 size-50.5 shrink-0" dir="ltr">
+          <p-chart
+            type="doughnut"
+            class="absolute inset-0 block"
+            [plugins]="ordersChartPlugins"
+            [data]="ordersChartData()"
+            [options]="ordersChartOptions()"
+            [ariaLabel]="'dashboard.overview.orders-status' | translate"
+          />
         </div>
 
         <!-- Legend -->
@@ -174,7 +153,9 @@
     </div>
 
     <!-- Revenue -->
-    <div class="flex h-95.25 flex-col gap-4 rounded-2xl bg-white p-4 lg:px-6">
+    <div
+      class="flex h-95.25 flex-col flex-end gap-4 rounded-2xl bg-white p-4 lg:px-6"
+    >
       <div class="flex items-center justify-between gap-4">
         <h2 class="text-2xl font-semibold whitespace-nowrap">
           {{ 'dashboard.overview.revenue' | translate }}
@@ -199,7 +180,7 @@
       <div class="relative min-h-0 flex-1" dir="ltr">
         <p-chart
           type="line"
-          class="absolute inset-0 block"
+          class="absolute inset-0 block h-full"
           [data]="revenueChartData()"
           [options]="revenueChartOptions()"
           [ariaLabel]="'dashboard.overview.revenue' | translate"
