@@ -20,7 +20,9 @@ export default withNativeFederation({
     'rxjs/fetch',
     'rxjs/testing',
     'rxjs/webSocket',
-    // Add further packages you don't need at runtime
+    // bundle it in each app
+    '@rose-app/core',
+
   ],
 
   // Please read our FAQ about sharing libs:
