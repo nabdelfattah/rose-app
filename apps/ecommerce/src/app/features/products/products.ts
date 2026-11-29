@@ -234,6 +234,11 @@ export class Products {
 
   // Select Maximum Price
   onMaxPriceChange(value: string, input:HTMLInputElement): void {
+    // empty input clears the filter (Number('') would be 0 and hide every product)
+    if(value == ''){
+      this.maxPrice.set(null);
+      return;
+    }
     const price = Math.min(1000000, Number(value))
     this.maxPrice.set(price);
     input.value = String(price)
