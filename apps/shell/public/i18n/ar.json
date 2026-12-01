@@ -72,13 +72,14 @@
     }
   },
   "validation": {
-    "required": "{{field}} مطلوب",
+    "required": "حقل {{field}} مطلوب ",
     "email": "يرجى إدخال بريد إلكتروني صحيح",
     "egyptian-phone": "يُسمح بأرقام الهواتف المصرية فقط",
     "password-length": "يجب ألا تقل كلمة المرور عن 8 أحرف",
     "password-uppercase": "يجب أن تحتوي كلمة المرور على حرف كبير واحد على الأقل",
     "password-special": "يجب أن تحتوي كلمة المرور على رمز خاص واحد على الأقل",
-    "match": "كلمة المرور غير مطابقة"
+    "match": "كلمة المرور غير مطابقة",
+    "valid-number":"برجاء ادخال رقم صحيح"
   },
   "header": {
     "nopdtFound": "لم يتم العثور على منتجات",
@@ -534,6 +535,38 @@
       "to": "إلى",
       "of": "من",
       "results": "سجلات"
+    },
+    "form": {
+      "categories": {
+        "name": "الاسم",
+        "category-image": "صورة التصنيف"
+      },
+      "occasions": {
+        "name": "الاسم",
+        "occasion-image": "صورة المناسبة"
+      },
+      "products": {
+        "title": "العنوان",
+        "enter-title":"أضف عنوان المنتج",
+        "description": "الوصف",
+        "enter-description":"أضف وصف المنتج",
+        "price": "السعر",
+        "discount": "الخصم",
+        "price-after-discount": "السعر بعد الخصم",
+        "quantity": "الكمية",
+        "product-cover": "الصورة الرئيسية للمنتج",
+        "product-gallery": "معرض صور المنتج",
+        "upload-file": "رفع ملف",
+        "image-selected": "تم اختيار صورة",
+        "images-selected": "صور تم اختيارها",
+        "helper-text": "الصيغ المسموح بها: JPG أو PNG أو WEBP. الحد الأقصى للحجم: 2 ميجابايت",
+        "category": "التصنيف",
+        "occasion": "المناسبة",
+        "select-option": "اختر خيارًا",
+        "add-product":"أضف منتج"
+      },
+      "invalid-format": "صيغة الصورة غير مدعومة.",
+      "max-size": "حجم الصورة يتجاوز الحد المسموح به."
     }
   }
 }

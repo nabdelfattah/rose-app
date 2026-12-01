@@ -1,0 +1,61 @@
+<div class="relative flex flex-col gap-2">
+  <div class="flex items-center gap-1.5">
+    <label
+      [for]="id()"
+      [class]="{
+      'text-red-500': control().invalid && control().touched,
+      'text-zinc-800': control().valid || !control().touched
+    }"
+    >
+      {{ label() |translate}}
+    </label>
+    @if (control().hasValidator(Validators.required)) {
+    <span class="text-red-600">*</span>
+    }
+  </div>
+
+  <button
+    type="button"
+    [id]="id()"
+    (click)="toggleDropdown()"
+    class="flex w-full items-center justify-between rounded-[10px] border bg-zinc-50 p-4 text-start outline-none focus:border-maroon-700"
+    [class.border-red-500]="control().invalid && control().touched"
+    [class.border-zinc-400]="!(control().invalid && control().touched)"
+  >
+    <span class="text-zinc-800">
+      @if (getSelectedLabel(); as selectedLabel) { {{ selectedLabel }} } 
+      @else {
+      <span class="text-zinc-400">{{ placeholder() |translate }}</span>
+      }
+    </span>
+
+    <span class="text-zinc-800">
+      @if (isOpen()) {
+      <svg lucideChevronUp></svg>
+      } @else {
+      <svg lucideChevronDown></svg>
+      }
+    </span>
+  </button>
+
+  @if (isOpen()) {
+  <div
+    class="absolute top-full z-50 mt-1 w-full rounded-[10px] border border-zinc-800 bg-zinc-50 p-1 shadow-lg"
+  >
+    @for (option of options(); track option.value) {
+    <button
+      type="button"
+      (click)="selectOption(option.value)"
+      class="w-full rounded-md p-3 text-start text-zinc-800 hover:bg-maroon-700 hover:text-white"
+    >
+      {{ option.label }}
+    </button>
+    }
+  </div>
+  } @if ( control().hasError('required') && (control().touched || submitted()) )
+  {
+  <p class="message text-red-600">
+    {{ 'validation.required' | translate: { field: label() |translate} }}
+  </p>
+  }
+</div>

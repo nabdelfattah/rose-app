@@ -9,7 +9,7 @@ import {
   signal,
   ViewChild,
 } from "@angular/core";
-import { FormControl, ReactiveFormsModule } from "@angular/forms";
+import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
 import { LucideEye, LucideEyeOff } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
 import intlTelInput from "intl-tel-input";
@@ -39,15 +39,16 @@ export class Input implements AfterViewInit {
   helperText = input<string>("");
   readonly = input<boolean>(false);
   showPassword = signal<boolean>(false);
+  readonly Validators = Validators
 
-  @ViewChild("input") phoneInput!: ElementRef<HTMLInputElement>;
+  @ViewChild("input") inputElement!: ElementRef<HTMLInputElement>;
 
   toggleType() {
     if (!this.showPassword()) {
-      this.phoneInput.nativeElement.type = "text";
+      this.inputElement.nativeElement.type = "text";
       this.showPassword.set(true);
     } else {
-      this.phoneInput.nativeElement.type = "password";
+      this.inputElement.nativeElement.type = "password";
       this.showPassword.set(false);
     }
   }
@@ -55,7 +56,7 @@ export class Input implements AfterViewInit {
   ngAfterViewInit() {
     if (isPlatformBrowser(this.platformId) && this.type() === "tel") {
       const isArabic = this.languageService.currentLang() === "ar";
-      intlTelInput(this.phoneInput.nativeElement, {
+      intlTelInput(this.inputElement.nativeElement, {
         initialCountry: "eg",
         separateDialCode: true,
         onlyCountries: ["eg"],
