@@ -1,5 +1,19 @@
 <div class="flex flex-col gap-2">
-  <label class="text-zinc-800" [for]="id()"> {{ label() | translate }} </label>
+  <div class="flex items-center gap-1.5">
+    <label
+      [for]="id()"
+      [class]="{
+        'text-red-500': control().invalid && control().touched,
+        'text-zinc-800': control().valid || !control().touched
+        
+      }"
+    >
+      {{ label() | translate }}
+    </label>
+    @if (control().hasValidator(Validators.required)) {
+    <span class="text-red-500">*</span>
+    }
+  </div>
   <div class="relative">
     @if (type() === 'textarea') {
     <textarea
@@ -20,15 +34,20 @@
       [placeholder]="placeholder() | translate"
       [value]="value()"
       [formControl]="control()"
+      [readonly]="readonly()"
       [id]="id()"
-      class="border border-zinc-400 text-zinc-800 bg-white focus:border-maroon-600 dark:focus:border-pink-400 placeholder:text-zinc-400 p-4 rounded-[10px] outline-0 w-full block"
+      class="text-zinc-800 focus:border-maroon-600 dark:focus:border-pink-400 placeholder:text-zinc-400 p-4 rounded-[10px] outline-0 w-full block"
       [class]="{
         'border-red-500': control().hasError('required') && control().touched,
         'border-zinc-400': !(control().hasError('required') && control().touched),
+        'cursor-not-allowed': readonly(),
+        'border-none': readonly(),
+        'bg-zinc-100': readonly(),
+        'border': !readonly(),
+        'bg-white':!readonly()
       }"
     />
-    }
-    @if (helperText()) {
+    } @if (helperText()) {
     <p class="mt-1 text-sm text-zinc-500">{{ helperText() | translate }}</p>
     } @if (type() === 'password') {
     <button
@@ -46,28 +65,29 @@
   </div>
   @if (control().errors && control().touched) {
   @if(control().hasError('required')){
-  <p class="error text-red-600">{{ 'validation.required' | translate: { field: (label() | translate) } }}</p>
-  } 
-  @if(control().hasError("email")){
+  <p class="error text-red-600">
+    {{ 'validation.required' | translate: { field: (label() | translate) } }}
+  </p>
+  } @if(control().hasError("email")){
   <p class="error text-red-600">{{ 'validation.email' | translate }}</p>
-  } 
-  @if( control().hasError("pattern")&& control().touched){ 
-        
-    @if(type() ==='tel'){
-            <p class="error text-red-600">{{ 'validation.egyptian-phone' | translate }}</p>
-            }@else if (type() !== 'textarea') {
-            <ul>
-                <li class="error text-red-600 text-[14px] list-disc">
-                {{ 'validation.password-length' | translate }}
-                </li>
-                <li class="error text-red-600 text-[14px] list-disc my-1.5">
-                {{ 'validation.password-uppercase' | translate }}
-                </li>
-                <li class="error text-red-600 text-[14px] list-disc">
-                {{ 'validation.password-special' | translate }}
-                </li>
-            </ul>
-  }
- } 
-}
+  } @if (control().hasError('min')) {
+  <p class="text-sm text-red-600">{{'validation.valid-number' | translate}}</p>
+  } @if( control().hasError("pattern")&& control().touched){ @if(type()
+  ==='tel'){
+  <p class="error text-red-600">
+    {{ 'validation.egyptian-phone' | translate }}
+  </p>
+  }@else if (type() !== 'textarea') {
+  <ul>
+    <li class="error text-red-600 text-[14px] list-disc">
+      {{ 'validation.password-length' | translate }}
+    </li>
+    <li class="error text-red-600 text-[14px] list-disc my-1.5">
+      {{ 'validation.password-uppercase' | translate }}
+    </li>
+    <li class="error text-red-600 text-[14px] list-disc">
+      {{ 'validation.password-special' | translate }}
+    </li>
+  </ul>
+  } } }
 </div>

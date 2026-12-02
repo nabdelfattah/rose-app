@@ -1,0 +1,93 @@
+<div class="w-[80%] mx-auto">
+    <form
+  [formGroup]="form()"
+  (ngSubmit)="onSubmit()"
+  class="grid grid-cols-1 md:grid-cols-12 gap-4.5"
+>
+  @for (field of fields(); track field.name) {
+    <div [class]="'col-span-1 ' + getSpanClass(field.span)">
+        @switch (field.type) {
+          @case ('text') {
+            <app-input
+              [id]="field.name"
+              [label]="field.label"
+              [type]="field.type"
+              [placeholder]="field.placeholder ?? ''"
+              [helperText]="field.helperText ?? ''"
+              [control]="getControl(field.name)"
+            />
+          }
+    
+          @case ('email') {
+            <app-input
+              [id]="field.name"
+              [label]="field.label"
+              [type]="field.type"
+              [placeholder]="field.placeholder ?? ''"
+              [control]="getControl(field.name)"
+            />
+          }
+    
+          @case ('password') {
+            <app-input
+              [id]="field.name"
+              [label]="field.label"
+              [type]="field.type"
+              [placeholder]="field.placeholder ?? ''"
+              [control]="getControl(field.name)"
+            />
+          }
+    
+          @case ('number') {
+            <app-input
+              [id]="field.name"
+              [label]="field.label"
+              [type]="field.type"
+              [readonly]="field.readonly ?? false"
+              [placeholder]="field.placeholder ?? ''"
+              [control]="getControl(field.name)"
+            />
+          }
+    
+          @case ('tel') {
+            <app-input
+              [id]="field.name"
+              [label]="field.label"
+              [type]="field.type"
+              [placeholder]="field.placeholder ?? ''"
+              [control]="getControl(field.name)"
+            />
+          }
+    
+          @case ('textarea') {
+            <app-input
+              [id]="field.name"
+              [label]="field.label"
+              type="textarea"
+              [placeholder]="field.placeholder ?? ''"
+              [helperText]="field.helperText ?? ''"
+              [rows]="field.rows ?? 4"
+              [control]="getControl(field.name)"
+            />
+          }
+    
+          @case ('select') {
+            <app-select-input [label]="field.label" [id]="field.name" [placeholder]="field.placeholder ?? ''" [options]="field.options!" [control]="getControl(field.name)" [submitted]="submitted()"></app-select-input>
+          }
+    
+          @case ('file') {
+            <app-file-upload [label]="field.label" [id]="field.name" [control]="getControl(field.name)" [fileConfig]="field.fileConfig!" [helperText]="field.helperText" [submitted]="submitted()"></app-file-upload>
+          }
+        }
+    </div>
+  }
+
+  <button
+    appButton
+    type="submit"
+    class="col-span-1 md:col-span-12"
+  >
+    {{buttonLabel() |translate}}
+  </button>
+</form>
+</div>

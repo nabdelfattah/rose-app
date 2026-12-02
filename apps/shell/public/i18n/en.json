@@ -72,13 +72,14 @@
     }
   },
   "validation": {
-    "required": "Your {{field}} is required",
+    "required": "{{field}} is required",
     "email": "Please enter a valid email",
     "egyptian-phone": "Accept Egyptian numbers only",
     "password-length": "Password must be at least 8 characters",
     "password-uppercase": "Password must include at least one uppercase letter",
     "password-special": "Password must include at least one special character",
-    "match": "Confrirm Password Does Not Match"
+    "match": "Confrirm Password Does Not Match",
+    "valid-number":"Please Enter Valid Number"
   },
   "header": {
     "nopdtFound": "No products found",
@@ -534,6 +535,38 @@
       "to": "to",
       "of": "of",
       "results": "results"
+    },
+    "form":{
+      "categories":{
+        "name":"Name",
+        "category-image":"Category Image"
+      },
+      "occasions":{
+        "name":"Name",
+        "occasion-image":"Ocassion Image"
+      },
+      "products":{
+        "title":"Title",
+        "enter-title":"Enter Product Title",
+        "description":"Description",
+        "enter-description":"Enter Product Description",
+        "price":"Price",
+        "discount":"Discount",
+        "price-after-discount":"Price After Discount",
+        "quantity":"Quantity",
+        "product-cover":"Product Cover Image",
+        "product-gallery":"Product Gallery",
+        "upload-file": "Upload File",
+        "image-selected": "Image selected",
+        "images-selected": "images selected",
+        "helper-text":"Allowed JPG, PNG or WEBP. Max Size: 2MB",
+        "category":"Category",
+        "occasion":"Occasion",
+        "select-option":"Select an option",
+        "add-product":"Add Product"
+      },
+      "invalid-format": "Image format is not supported.",
+      "max-size": "Image size exceeds the allowed limit."
     }
   }
 }

@@ -1,0 +1,82 @@
+<div class="flex flex-col gap-2">
+  <div class="flex items-center gap-1.5">
+    <label
+      [for]="id()"
+      [class]="{
+      'text-red-500': control().invalid && control().touched,
+      'text-zinc-800': control().valid || !control().touched
+    }"
+    >
+      {{ label()|translate}}
+    </label>
+    @if (control().hasValidator(Validators.required)) {
+    <span class="text-red-500">*</span>
+    }
+  </div>
+
+  <label
+    [for]="id()"
+    class="flex w-full cursor-pointer items-center justify-end gap-3 rounded-xl border border-zinc-300 bg-white p-4 text-maroon-500 transition hover:border-maroon-500"
+  >
+    @if (selectedFiles().length) {
+    <div class="flex shrink-0 items-center gap-2">
+      @for (file of selectedFiles().slice(0, 3); track $index; let i = $index) {
+      <div class="relative size-10 shrink-0">
+        <img
+          [src]="imagePreviews()[i]"
+          [alt]="file.name"
+          class="size-full rounded-lg object-cover"
+        />
+
+        <button
+          type="button"
+          (click)="removeFile(i); $event.preventDefault(); $event.stopPropagation()"
+          class="absolute inset-0 flex items-center justify-center rounded-lg bg-black/40 text-white opacity-0 transition hover:opacity-100 cursor-pointer"
+        >
+          <svg lucideTrash size="18"></svg>
+        </button>
+      </div>
+      } @if (selectedFiles().length > 3) {
+      <div
+        class="flex size-12 shrink-0 items-center justify-center rounded-lg bg-zinc-200 text-sm font-semibold text-zinc-800"
+      >
+        +{{ selectedFiles().length - 3 }}
+      </div>
+      }
+    </div>
+    }
+
+    <svg lucideUpload></svg>
+
+    <span>
+      @if (selectedFiles().length) { 
+        @if (fileConfig().multiple) { {{
+          selectedFiles().length }} {{ 'dashboard.form.products.images-selected' | translate }} } 
+          @else { 
+            {{ 'dashboard.form.products.image-selected' |translate }} 
+          } 
+        }
+      @else { 
+        {{ 'dashboard.form.products.upload-file' | translate }} 
+      }
+    </span>
+  </label>
+
+  <input
+    type="file"
+    [id]="id()"
+    class="hidden"
+    accept="image/*"
+    [multiple]="fileConfig().multiple ?? false"
+    (change)="onFileChange($event)"
+  />
+  @if(helperText()){
+  <p class="mt-1 text-sm text-zinc-500">{{this.helperText() |translate}}</p>
+  } @if (errorMessage()) {
+  <p class="text-sm text-red-600">{{ errorMessage() |translate}}</p>
+  } @if (control().hasError('required') && control().touched || submitted()) {
+  <p class="message text-red-600">
+    {{ 'validation.required' | translate: { field: label() |translate} }}
+  </p>
+  }
+</div>
