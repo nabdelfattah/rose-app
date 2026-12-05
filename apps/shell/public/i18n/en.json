@@ -522,6 +522,11 @@
       "sales": "Sales",
       "low-stock": "Low Stock Products"
     },
+    "categories": {
+      "title": "All Categories",
+      "add": "Add a new category",
+      "submit": "Add Category"
+    },
     "table": {
       "search-placeholder": "Search...",
       "no-data": "No records found",
