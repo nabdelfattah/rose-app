@@ -114,7 +114,6 @@ describe("CategoryService", () => {
   });
 
   // DELETE
-
   it("deletes the category by id", () => {
     service.deleteCategory("1").subscribe();
 
