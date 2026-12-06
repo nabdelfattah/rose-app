@@ -2,7 +2,11 @@ import { HttpClient } from "@angular/common/http";
 import { inject, Service } from "@angular/core";
 import { environment } from "../../../../environments/environment";
 import { Observable } from "rxjs";
-import { CategoriesResponse, CategoryPayload } from "../model/category";
+import {
+  CategoriesResponse,
+  CategoryPayload,
+  UploadResponse,
+} from "../model/category";
 
 @Service()
 export class CategoryService {
@@ -18,6 +22,16 @@ export class CategoryService {
       {
         params: { search, page, limit },
       },
+    );
+  }
+
+  // The categories API takes an image URL, so files are uploaded here first
+  uploadImage(file: File): Observable<UploadResponse> {
+    const formData = new FormData();
+    formData.append("image", file);
+    return this.httpClient.post<UploadResponse>(
+      `${environment.baseUrl}upload`,
+      formData,
     );
   }
 
