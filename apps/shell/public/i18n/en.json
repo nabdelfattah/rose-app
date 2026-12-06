@@ -525,7 +525,31 @@
     "categories": {
       "title": "All Categories",
       "add": "Add a new category",
-      "submit": "Add Category"
+      "submit": "Add Category",
+      "edit": "Edit Category",
+      "save": "Save Changes",
+      "back": "Back to categories",
+      "not-found": "This category could not be loaded.",
+      "current-image": "Current image",
+      "columns": {
+        "image": "Image",
+        "title": "Name",
+        "description": "Description",
+        "products": "Products",
+        "created-at": "Created At"
+      },
+      "delete": {
+        "title": "Delete Category",
+        "message": "Are you sure you want to delete \"{{title}}\"? This action cannot be undone.",
+        "cancel": "Cancel",
+        "confirm": "Delete"
+      },
+      "messages": {
+        "success": "Success",
+        "added": "Category added successfully",
+        "updated": "Category updated successfully",
+        "deleted": "Category deleted successfully"
+      }
     },
     "table": {
       "search-placeholder": "Search...",
@@ -544,7 +568,9 @@
     "form":{
       "categories":{
         "name":"Name",
-        "category-image":"Category Image"
+        "category-image":"Category Image",
+        "description": "Description",
+        "keep-image": "Leave empty to keep the current image. Allowed JPG, PNG or WEBP. Max Size: 2MB"
       },
       "occasions":{
         "name":"Name",

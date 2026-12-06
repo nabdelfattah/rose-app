@@ -25,10 +25,35 @@ export const appRoutes: Route[] = [
       },
       {
         path: "categories",
-        loadComponent: () =>
-          import("./features/categories/categories").then((c) => c.Categories),
-        title: "Categories",
         data: { breadcrumb: "dashboard.sidebar.categories" },
+        children: [
+          {
+            path: "",
+            loadComponent: () =>
+              import("./features/categories/categories").then(
+                (c) => c.Categories,
+              ),
+            title: "Categories",
+          },
+          {
+            path: "add",
+            loadComponent: () =>
+              import(
+                "./features/categories/components/category-form/category-form"
+              ).then((c) => c.CategoryForm),
+            title: "Add Category",
+            data: { breadcrumb: "dashboard.categories.submit" },
+          },
+          {
+            path: ":id/edit",
+            loadComponent: () =>
+              import(
+                "./features/categories/components/category-form/category-form"
+              ).then((c) => c.CategoryForm),
+            title: "Edit Category",
+            data: { breadcrumb: "dashboard.categories.edit" },
+          },
+        ],
       },
       {
         path: "occasions",

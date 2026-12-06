@@ -5,6 +5,7 @@ import { Observable } from "rxjs";
 import {
   CategoriesResponse,
   CategoryPayload,
+  CategoryResponse,
   UploadResponse,
 } from "../model/category";
 
@@ -22,6 +23,12 @@ export class CategoryService {
       {
         params: { search, page, limit },
       },
+    );
+  }
+
+  getCategoryById(id: string): Observable<CategoryResponse> {
+    return this.httpClient.get<CategoryResponse>(
+      `${environment.baseUrl}categories/${id}`,
     );
   }
 
