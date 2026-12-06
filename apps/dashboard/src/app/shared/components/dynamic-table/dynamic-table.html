@@ -87,7 +87,7 @@
             @if (actions() && actions()!.length > 0) {
               <th
                 scope="col"
-                class="sticky end-0 z-10 w-px whitespace-nowrap border-s border-zinc-200 bg-zinc-50 px-4 py-3.5 text-center font-semibold uppercase tracking-wider"
+                class="sticky end-0 z-1 w-px whitespace-nowrap border-s border-zinc-200 bg-zinc-50 px-4 py-3.5 text-center font-semibold uppercase tracking-wider"
               >
                 {{ actionsHeader() | translate }}
               </th>
@@ -110,7 +110,7 @@
                   </td>
                 }
                 @if (actions() && actions()!.length > 0) {
-                  <td class="sticky end-0 z-10 border-s border-zinc-100 bg-white px-4 py-4">
+                  <td class="sticky end-0 z-1 border-s border-zinc-100 bg-white px-4 py-4">
                     <div class="mx-auto size-9 rounded-lg bg-zinc-200 dark:bg-zinc-700/60"></div>
                   </td>
                 }
@@ -248,7 +248,7 @@
                      visible however wide the table scrolls. The menu itself is the shared popover below. -->
                 @if (actions() && actions()!.length > 0) {
                   <td
-                    class="sticky end-0 z-10 w-px whitespace-nowrap border-s border-zinc-100 bg-white px-4 py-3.5 text-center align-middle transition-colors group-hover:bg-zinc-50"
+                    class="sticky end-0 z-1 w-px whitespace-nowrap border-s border-zinc-100 bg-white px-4 py-3.5 text-center align-middle transition-colors group-hover:bg-zinc-50"
                   >
                     @if (getVisibleActions(row).length > 0) {
                       <button

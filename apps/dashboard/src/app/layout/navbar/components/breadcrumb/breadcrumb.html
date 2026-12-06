@@ -1,6 +1,6 @@
-<div class="card flex">
+<div #box class="card relative flex min-w-0 overflow-hidden">
   <p-breadcrumb
-    [model]="items()"
+    [model]="visibleItems()"
     styleClass="!bg-transparent !p-0"
     [pt]="{
       separatorIcon:{
@@ -8,4 +8,25 @@
       }
     }"
   />
+
+  <!--
+    Invisible full-length copy, only used to measure whether the whole trail fits.
+    `inert` keeps its links out of the tab order and away from screen readers.
+  -->
+  <div
+    #measure
+    class="pointer-events-none invisible absolute inset-s-0 top-0 w-max"
+    aria-hidden="true"
+    inert
+  >
+    <p-breadcrumb
+      [model]="items()"
+      styleClass="!bg-transparent !p-0"
+      [pt]="{
+        separatorIcon:{
+          class: 'w-[4px] h-[8px]'
+        }
+      }"
+    />
+  </div>
 </div>
