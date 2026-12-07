@@ -57,10 +57,35 @@ export const appRoutes: Route[] = [
       },
       {
         path: "occasions",
-        loadComponent: () =>
-          import("./features/occasions/occasions").then((c) => c.Occasions),
-        title: "Occasions",
         data: { breadcrumb: "dashboard.sidebar.occasions" },
+        children: [
+          {
+            path: "",
+            loadComponent: () =>
+              import("./features/occasions/occasions").then(
+                (c) => c.Occasions,
+              ),
+            title: "Occasions",
+          },
+          {
+            path: "add",
+            loadComponent: () =>
+              import(
+                "./features/occasions/components/occasion-form/occasion-form"
+              ).then((c) => c.OccasionForm),
+            title: "Add Occasion",
+            data: { breadcrumb: "dashboard.occasions.submit" },
+          },
+          {
+            path: ":id/edit",
+            loadComponent: () =>
+              import(
+                "./features/occasions/components/occasion-form/occasion-form"
+              ).then((c) => c.OccasionForm),
+            title: "Update Occasion",
+            data: { breadcrumb: "dashboard.occasions.edit" },
+          },
+        ],
       },
       {
         path: "products",

@@ -551,6 +551,36 @@
         "deleted": "Category deleted successfully"
       }
     },
+    "occasions": {
+      "title": "All Occasions",
+      "add": "Add a new occasion",
+      "new": "Add a New Occasion",
+      "submit": "Add Occasion",
+      "edit": "Update Occasion",
+      "edit-title": "Update Occasion: {{title}}",
+      "save": "Update Occasion",
+      "back": "Back to occasions",
+      "not-found": "This occasion could not be loaded.",
+      "current-image": "Current image",
+      "columns": {
+        "image": "Image",
+        "title": "Name",
+        "description": "Description",
+        "created-at": "Created At"
+      },
+      "delete": {
+        "title": "Delete Occasion",
+        "message": "Are you sure you want to delete \"{{title}}\"? This action cannot be undone.",
+        "cancel": "Cancel",
+        "confirm": "Delete"
+      },
+      "messages": {
+        "success": "Success",
+        "added": "Occasion added successfully",
+        "updated": "Occasion updated successfully",
+        "deleted": "Occasion deleted successfully"
+      }
+    },
     "table": {
       "search-placeholder": "Search...",
       "no-data": "No records found",
@@ -574,7 +604,9 @@
       },
       "occasions":{
         "name":"Name",
-        "occasion-image":"Ocassion Image"
+        "enter-name":"Enter occasion name",
+        "occasion-image":"Occasion Image",
+        "keep-image": "Leave empty to keep the current image. Allowed JPG, PNG or WEBP. Max Size: 2MB"
       },
       "products":{
         "title":"Title",

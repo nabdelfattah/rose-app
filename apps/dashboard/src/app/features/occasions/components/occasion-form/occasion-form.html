@@ -1,0 +1,54 @@
+<section class="flex flex-col gap-6 rounded-2xl bg-white p-4 sm:p-6">
+  <!-- Header -->
+  <div class="flex items-center gap-3">
+    <a
+      [routerLink]="backLink"
+      class="inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-zinc-600 transition hover:bg-zinc-100"
+      [attr.aria-label]="'dashboard.occasions.back' | translate"
+      [title]="'dashboard.occasions.back' | translate"
+    >
+      <svg lucideArrowLeft class="size-5 rtl:rotate-180" aria-hidden="true"></svg>
+    </a>
+    <!-- On the edit page the heading carries the occasion name, e.g. "Update Occasion: Wedding" -->
+    <h1 class="text-xl font-bold text-zinc-800 sm:text-2xl">
+      @if (isEdit && occasion.value()?.title; as title) {
+        {{ 'dashboard.occasions.edit-title' | translate: { title } }}
+      } @else {
+        {{ (isEdit ? 'dashboard.occasions.edit' : 'dashboard.occasions.new') | translate }}
+      }
+    </h1>
+  </div>
+
+  @if (occasion.isLoading()) {
+    <div class="flex justify-center py-16" role="status">
+      <svg lucideLoaderCircle class="size-8 animate-spin text-maroon-600" aria-hidden="true"></svg>
+      <span class="sr-only">{{ 'dashboard.table.loading' | translate }}</span>
+    </div>
+  } @else if (occasion.error()) {
+    <p class="py-16 text-center text-sm text-zinc-500">
+      {{ 'dashboard.occasions.not-found' | translate }}
+    </p>
+  } @else {
+    <!-- Current image on the edit page, so the user knows what an empty upload keeps -->
+    @if (occasion.value()?.image; as image) {
+      <div class="mx-auto flex w-[80%] items-center gap-3">
+        <img
+          [src]="image"
+          [alt]="occasion.value()?.title"
+          class="size-16 rounded-lg border border-zinc-200 object-cover"
+        />
+        <span class="text-sm text-zinc-600">
+          {{ 'dashboard.occasions.current-image' | translate }}
+        </span>
+      </div>
+    }
+
+    <div [class.pointer-events-none]="saving()" [class.opacity-60]="saving()" [attr.aria-busy]="saving()">
+      <app-dynamic-form
+        [fields]="fields()"
+        [buttonLabel]="isEdit ? 'dashboard.occasions.save' : 'dashboard.occasions.submit'"
+        (formSubmit)="onSubmit($event)"
+      />
+    </div>
+  }
+</section>
