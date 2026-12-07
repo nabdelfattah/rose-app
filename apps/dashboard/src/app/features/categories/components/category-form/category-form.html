@@ -26,7 +26,7 @@
   } @else {
     <!-- Current image on the edit page, so the user knows what an empty upload keeps -->
     @if (category.value()?.image; as image) {
-      <div class="mx-auto flex w-[80%] items-center gap-3">
+      <div class="mx-auto flex w-full items-center gap-3 lg:w-[80%]">
         <img
           [src]="image"
           [alt]="category.value()?.title"

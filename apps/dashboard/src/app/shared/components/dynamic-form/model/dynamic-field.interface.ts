@@ -48,6 +48,10 @@ export interface DynamicField {
   options?: DynamicFieldOption[];
 
   fileConfig?: DynamicFileConfig;
-  
+
+  // Derived field: its value is recalculated from the other values whenever the form changes
+  // (e.g. price after discount). Usually combined with `readonly`
+  compute?: (values: Record<string, any>) => unknown;
+
   span?: 1 | 2 | 3 | 4 | 6 | 12;
 }

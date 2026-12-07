@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
 import { DynamicField } from './model/dynamic-field.interface';
 import { FormControl, FormGroup, ReactiveFormsModule, ValidatorFn, Validators } from '@angular/forms';
 import { Button, Input } from '@rose-app/ui';
@@ -37,6 +37,27 @@ export class DynamicForm {
 
     return new FormGroup(controls);
   });
+
+  constructor() {
+    // Keeps computed fields in sync with the values they depend on
+    effect((onCleanup) => {
+      const form = this.form();
+      const computedFields = this.fields().filter((field) => field.compute);
+      if (!computedFields.length) return;
+
+      const update = () => {
+        const values = form.getRawValue();
+        for (const field of computedFields) {
+          // emitEvent: false, so setting it doesn't trigger another update
+          form.controls[field.name].setValue(field.compute!(values), { emitEvent: false });
+        }
+      };
+
+      update();
+      const subscription = form.valueChanges.subscribe(update);
+      onCleanup(() => subscription.unsubscribe());
+    });
+  }
 
   // Get validators for each field
   private getValidators(
