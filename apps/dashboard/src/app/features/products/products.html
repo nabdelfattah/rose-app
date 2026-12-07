@@ -1,2 +1,53 @@
-<!-- **************Test*************** -->
-<app-dynamic-form [fields]="formFields()" [buttonLabel]="'dashboard.form.products.add-product'" (formSubmit)="submit($event)"></app-dynamic-form>
+<div class="flex flex-col gap-4">
+  <app-toolbar
+    title="dashboard.products.title"
+    addLabel="dashboard.products.add"
+    addLink="add"
+    (searchTerms)="onSearch($event)"
+  />
+
+  <!-- The toolbar owns the search box, so the table's own search is turned off -->
+  <app-dynamic-table
+    [data]="rows()"
+    [columns]="columns"
+    [actions]="actions"
+    [loading]="products.isLoading()"
+    [serverSide]="true"
+    [searchable]="false"
+    [page]="page()"
+    [pageSize]="pageSize"
+    [totalRecords]="metadata()?.total ?? 0"
+    [totalPages]="metadata()?.totalPages ?? null"
+    (pageChange)="onPageChange($event)"
+    (edit)="onEdit($event)"
+    (delete)="productToDelete.set($event)"
+  />
+</div>
+
+<!-- Delete confirmation -->
+<p-dialog
+  [visible]="!!productToDelete()"
+  (visibleChange)="!$event && productToDelete.set(null)"
+  [modal]="true"
+  [dismissableMask]="!isDeleting()"
+  [closable]="!isDeleting()"
+  [draggable]="false"
+  [style]="{ width: '28rem' }"
+  [breakpoints]="{ '640px': '95vw' }"
+  [header]="'dashboard.products.delete.title' | translate"
+>
+  <p class="text-sm text-zinc-600">
+    {{ 'dashboard.products.delete.message' | translate: { title: productToDelete()?.title } }}
+  </p>
+
+  <ng-template #footer>
+    <div class="flex w-full flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+      <button appButton type="button" variant="subtle" [disabled]="isDeleting()" (click)="productToDelete.set(null)">
+        {{ 'dashboard.products.delete.cancel' | translate }}
+      </button>
+      <button appButton type="button" variant="destructive" [loading]="isDeleting()" (click)="confirmDelete()">
+        {{ 'dashboard.products.delete.confirm' | translate }}
+      </button>
+    </div>
+  </ng-template>
+</p-dialog>

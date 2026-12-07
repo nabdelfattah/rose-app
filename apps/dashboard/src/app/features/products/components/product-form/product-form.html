@@ -1,0 +1,74 @@
+<section class="flex flex-col gap-6 rounded-2xl bg-white p-4 sm:p-6">
+  <!-- Header -->
+  <div class="flex min-w-0 items-center gap-3">
+    <a
+      [routerLink]="backLink"
+      class="inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-zinc-600 transition hover:bg-zinc-100"
+      [attr.aria-label]="'dashboard.products.back' | translate"
+      [title]="'dashboard.products.back' | translate"
+    >
+      <svg lucideArrowLeft class="size-5 rtl:rotate-180" aria-hidden="true"></svg>
+    </a>
+    <!-- On the edit page the heading carries the product name; a long one is clipped with "..." -->
+    @if (isEdit && product.hasValue() ? product.value().title : null; as title) {
+      <h1 class="min-w-0 truncate text-xl font-bold text-zinc-800 sm:text-2xl" [title]="title">
+        {{ 'dashboard.products.edit-title' | translate: { title } }}
+      </h1>
+    } @else {
+      <h1 class="min-w-0 truncate text-xl font-bold text-zinc-800 sm:text-2xl">
+        {{ (isEdit ? 'dashboard.products.edit' : 'dashboard.products.new') | translate }}
+      </h1>
+    }
+  </div>
+
+  @if (isLoading()) {
+    <div class="flex justify-center py-16" role="status">
+      <svg lucideLoaderCircle class="size-8 animate-spin text-maroon-600" aria-hidden="true"></svg>
+      <span class="sr-only">{{ 'dashboard.table.loading' | translate }}</span>
+    </div>
+  } @else if (product.error()) {
+    <p class="py-16 text-center text-sm text-zinc-500">
+      {{ 'dashboard.products.not-found' | translate }}
+    </p>
+  } @else {
+    <!-- Current images on the edit page, so the user knows what an empty upload keeps -->
+    @if (product.value(); as current) {
+      @if (current.cover || gallery().length) {
+        <div class="mx-auto flex w-full flex-col gap-4 sm:flex-row sm:flex-wrap sm:gap-8 lg:w-[80%]">
+          @if (current.cover; as cover) {
+            <div class="flex flex-col gap-2">
+              <span class="text-sm text-zinc-600">{{ 'dashboard.products.current-cover' | translate }}</span>
+              <img
+                [src]="cover"
+                [alt]="current.title"
+                class="size-16 rounded-lg border border-zinc-200 object-cover"
+              />
+            </div>
+          }
+          @if (gallery().length) {
+            <div class="flex min-w-0 flex-col gap-2">
+              <span class="text-sm text-zinc-600">{{ 'dashboard.products.current-gallery' | translate }}</span>
+              <div class="flex flex-wrap gap-2">
+                @for (image of gallery(); track $index) {
+                  <img
+                    [src]="image"
+                    [alt]="current.title"
+                    class="size-16 rounded-lg border border-zinc-200 object-cover"
+                  />
+                }
+              </div>
+            </div>
+          }
+        </div>
+      }
+    }
+
+    <div [class.pointer-events-none]="saving()" [class.opacity-60]="saving()" [attr.aria-busy]="saving()">
+      <app-dynamic-form
+        [fields]="fields()"
+        [buttonLabel]="isEdit ? 'dashboard.products.save' : 'dashboard.products.submit'"
+        (formSubmit)="onSubmit($event)"
+      />
+    </div>
+  }
+</section>

@@ -89,10 +89,33 @@ export const appRoutes: Route[] = [
       },
       {
         path: "products",
-        loadComponent: () =>
-          import("./features/products/products").then((c) => c.Products),
-        title: "Products",
         data: { breadcrumb: "dashboard.sidebar.products" },
+        children: [
+          {
+            path: "",
+            loadComponent: () =>
+              import("./features/products/products").then((c) => c.Products),
+            title: "Products",
+          },
+          {
+            path: "add",
+            loadComponent: () =>
+              import(
+                "./features/products/components/product-form/product-form"
+              ).then((c) => c.ProductForm),
+            title: "Add Product",
+            data: { breadcrumb: "dashboard.products.submit" },
+          },
+          {
+            path: ":id/edit",
+            loadComponent: () =>
+              import(
+                "./features/products/components/product-form/product-form"
+              ).then((c) => c.ProductForm),
+            title: "Update Product",
+            data: { breadcrumb: "dashboard.products.edit" },
+          },
+        ],
       },
       {
         path: "account",
