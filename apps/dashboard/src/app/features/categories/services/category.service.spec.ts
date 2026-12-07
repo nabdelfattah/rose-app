@@ -12,6 +12,7 @@ import {
   CategoryResponse,
   UploadResponse,
 } from "../model/category";
+import { PAGE_SIZE } from "../categories.config";
 import { CategoryService } from "./category.service";
 
 const CATEGORIES_URL = `${environment.baseUrl}categories`;
@@ -70,7 +71,7 @@ describe("CategoryService", () => {
     expect(req.request.method).toBe("GET");
     expect(req.request.params.get("search")).toBe("");
     expect(req.request.params.get("page")).toBe("1");
-    expect(req.request.params.get("limit")).toBe("20");
+    expect(req.request.params.get("limit")).toBe(String(PAGE_SIZE));
 
     req.flush(categoriesResponse);
     expect(result).toEqual(categoriesResponse);

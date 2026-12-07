@@ -8,6 +8,7 @@ import {
   CategoryResponse,
   UploadResponse,
 } from "../model/category";
+import { PAGE_SIZE } from "../categories.config";
 
 @Service()
 export class CategoryService {
@@ -16,7 +17,7 @@ export class CategoryService {
   getCategories(
     search = "",
     page = 1,
-    limit = 20,
+    limit = PAGE_SIZE,
   ): Observable<CategoriesResponse> {
     return this.httpClient.get<CategoriesResponse>(
       `${environment.baseUrl}categories`,
