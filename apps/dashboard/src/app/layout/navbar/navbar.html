@@ -1,19 +1,24 @@
+<!--
+  Below md: two rows, actions on top and the breadcrumb on its own line underneath.
+  From md: one row, breadcrumb at the start and actions at the end.
+-->
 <header
-  class="flex items-center justify-between gap-1.5 border-b border-b-zinc-100 p-4"
+  class="flex h-full flex-col gap-2 border-b border-b-zinc-100 px-4 py-3 md:flex-row md:items-center md:justify-between md:gap-4 md:py-0"
 >
-  <nav class="flex items-center justify-between gap-1 flex-1">
-    <app-breadcrumb />
+  <app-breadcrumb class="order-2 min-w-0 md:order-1 md:flex-1" />
+
+  <div class="order-1 flex shrink-0 items-center justify-end gap-2 md:order-2">
     <div class="actions flex items-center gap-2">
       <app-lang-button />
       <app-theme-button />
     </div>
-  </nav>
-  <app-user-menu
-    variant="navbar"
-    class="md:hidden"
-    [firstName]="user?.firstName"
-    [lastName]="user?.lastName"
-    [email]="user?.email"
-    [userPhoto]="user?.profilePhoto"
-  />
+    <app-user-menu
+      variant="navbar"
+      class="md:hidden"
+      [firstName]="user?.firstName"
+      [lastName]="user?.lastName"
+      [email]="user?.email"
+      [userPhoto]="user?.profilePhoto"
+    />
+  </div>
 </header>

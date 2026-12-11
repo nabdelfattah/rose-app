@@ -25,24 +25,97 @@ export const appRoutes: Route[] = [
       },
       {
         path: "categories",
-        loadComponent: () =>
-          import("./features/categories/categories").then((c) => c.Categories),
-        title: "Categories",
         data: { breadcrumb: "dashboard.sidebar.categories" },
+        children: [
+          {
+            path: "",
+            loadComponent: () =>
+              import("./features/categories/categories").then(
+                (c) => c.Categories,
+              ),
+            title: "Categories",
+          },
+          {
+            path: "add",
+            loadComponent: () =>
+              import(
+                "./features/categories/components/category-form/category-form"
+              ).then((c) => c.CategoryForm),
+            title: "Add Category",
+            data: { breadcrumb: "dashboard.categories.submit" },
+          },
+          {
+            path: ":id/edit",
+            loadComponent: () =>
+              import(
+                "./features/categories/components/category-form/category-form"
+              ).then((c) => c.CategoryForm),
+            title: "Edit Category",
+            data: { breadcrumb: "dashboard.categories.edit" },
+          },
+        ],
       },
       {
         path: "occasions",
-        loadComponent: () =>
-          import("./features/occasions/occasions").then((c) => c.Occasions),
-        title: "Occasions",
         data: { breadcrumb: "dashboard.sidebar.occasions" },
+        children: [
+          {
+            path: "",
+            loadComponent: () =>
+              import("./features/occasions/occasions").then(
+                (c) => c.Occasions,
+              ),
+            title: "Occasions",
+          },
+          {
+            path: "add",
+            loadComponent: () =>
+              import(
+                "./features/occasions/components/occasion-form/occasion-form"
+              ).then((c) => c.OccasionForm),
+            title: "Add Occasion",
+            data: { breadcrumb: "dashboard.occasions.submit" },
+          },
+          {
+            path: ":id/edit",
+            loadComponent: () =>
+              import(
+                "./features/occasions/components/occasion-form/occasion-form"
+              ).then((c) => c.OccasionForm),
+            title: "Update Occasion",
+            data: { breadcrumb: "dashboard.occasions.edit" },
+          },
+        ],
       },
       {
         path: "products",
-        loadComponent: () =>
-          import("./features/products/products").then((c) => c.Products),
-        title: "Products",
         data: { breadcrumb: "dashboard.sidebar.products" },
+        children: [
+          {
+            path: "",
+            loadComponent: () =>
+              import("./features/products/products").then((c) => c.Products),
+            title: "Products",
+          },
+          {
+            path: "add",
+            loadComponent: () =>
+              import(
+                "./features/products/components/product-form/product-form"
+              ).then((c) => c.ProductForm),
+            title: "Add Product",
+            data: { breadcrumb: "dashboard.products.submit" },
+          },
+          {
+            path: ":id/edit",
+            loadComponent: () =>
+              import(
+                "./features/products/components/product-form/product-form"
+              ).then((c) => c.ProductForm),
+            title: "Update Product",
+            data: { breadcrumb: "dashboard.products.edit" },
+          },
+        ],
       },
       {
         path: "account",

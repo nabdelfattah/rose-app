@@ -212,8 +212,51 @@ describe("DynamicTable", () => {
     expect(processed[0].name).toBe("Sunflower Basket");
   });
 
-  // 7. Actions
-  it("should emit edit and actionClick when edit action is triggered", () => {
+  // 7. Actions (one ⋮ trigger per row opening a shared popover menu)
+  const triggers = (): HTMLButtonElement[] =>
+    Array.from(
+      fixture.nativeElement.querySelectorAll("tbody tr button[aria-haspopup='menu']"),
+    );
+
+  // The popover is appended to <body>, so menu items are looked up in the document
+  const openMenu = async (rowIndex = 0) => {
+    triggers()[rowIndex].click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+  };
+  const menuItem = (label: string) =>
+    Array.from(document.body.querySelectorAll<HTMLButtonElement>("[role='menuitem']")).find(
+      (item) => item.textContent?.includes(label),
+    );
+
+  it("should render one actions trigger per row instead of inline buttons", () => {
+    expect(triggers().length).toBe(mockData.length);
+    expect(
+      fixture.nativeElement.querySelector("tbody tr button[aria-label='Edit']"),
+    ).toBeNull();
+  });
+
+  it("should pin the actions column to the end edge", () => {
+    const headers = fixture.nativeElement.querySelectorAll("th");
+    const actionsHeader = headers[headers.length - 1] as HTMLElement;
+    const actionsCell = triggers()[0].closest("td") as HTMLElement;
+
+    expect(actionsHeader.classList).toContain("sticky");
+    expect(actionsHeader.classList).toContain("end-0");
+    expect(actionsCell.classList).toContain("sticky");
+    expect(actionsCell.classList).toContain("end-0");
+  });
+
+  it("should open the menu with the row's actions", async () => {
+    await openMenu(1);
+
+    expect(component.activeRow()).toEqual(mockData[1]);
+    expect(menuItem("Edit")).toBeTruthy();
+    expect(menuItem("Delete")).toBeTruthy();
+    expect(menuItem("View")).toBeTruthy();
+  });
+
+  it("should emit edit and actionClick when edit action is triggered", async () => {
     let emittedAction: { action: string; row: TestRow } | undefined;
     let emittedEditRow: TestRow | undefined;
 
@@ -224,32 +267,55 @@ describe("DynamicTable", () => {
       emittedEditRow = row;
     });
 
-    const editButton = fixture.nativeElement.querySelector(
-      "tbody tr button[aria-label='Edit']",
-    );
-    expect(editButton).toBeTruthy();
-    editButton.click();
+    await openMenu();
+    menuItem("Edit")!.click();
 
     expect(emittedAction).toEqual({ action: "edit", row: mockData[0] });
     expect(emittedEditRow).toEqual(mockData[0]);
   });
 
-  it("should emit delete when delete action is triggered", () => {
+  it("should emit delete when delete action is triggered", async () => {
     let emittedDeleteRow: TestRow | undefined;
     component.delete.subscribe((row) => {
       emittedDeleteRow = row;
     });
 
-    const deleteButton = fixture.nativeElement.querySelector(
-      "tbody tr button[aria-label='Delete']",
-    );
-    expect(deleteButton).toBeTruthy();
-    deleteButton.click();
+    await openMenu();
+    menuItem("Delete")!.click();
 
     expect(emittedDeleteRow).toEqual(mockData[0]);
   });
 
-  it("should support custom actions such as restore or refund without modifying core", () => {
+  it("should only list actions visible for the row and hide the trigger when none are", async () => {
+    fixture.componentRef.setInput("actions", [
+      { id: "edit", label: "Edit", visible: (row: TestRow) => row.status === "active" },
+    ]);
+    fixture.detectChanges();
+
+    // Row 2 is inactive, so it has no actions and no trigger
+    expect(triggers().length).toBe(2);
+    expect(component.getVisibleActions(mockData[1])).toEqual([]);
+
+    await openMenu(0);
+    expect(menuItem("Edit")).toBeTruthy();
+    expect(menuItem("Delete")).toBeUndefined();
+  });
+
+  it("should not run a disabled action", async () => {
+    let emitted = false;
+    component.actionClick.subscribe(() => (emitted = true));
+    fixture.componentRef.setInput("actions", [
+      { id: "delete", label: "Delete", disabled: () => true },
+    ]);
+    fixture.detectChanges();
+
+    await openMenu();
+    component.onMenuActionClick(component.activeRowActions()[0], new MouseEvent("click"));
+
+    expect(emitted).toBe(false);
+  });
+
+  it("should support custom actions such as restore or refund without modifying core", async () => {
     let emittedCustomAction: { action: string; row: TestRow } | undefined;
     component.actionClick.subscribe((event) => {
       emittedCustomAction = event;
@@ -262,20 +328,12 @@ describe("DynamicTable", () => {
     fixture.componentRef.setInput("actions", customActions);
     fixture.detectChanges();
 
-    const restoreButton = fixture.nativeElement.querySelector(
-      "tbody tr button[aria-label='Restore']",
-    );
-    expect(restoreButton).toBeTruthy();
-    restoreButton.click();
-
+    await openMenu();
+    menuItem("Restore")!.click();
     expect(emittedCustomAction).toEqual({ action: "restore", row: mockData[0] });
 
-    const refundButton = fixture.nativeElement.querySelector(
-      "tbody tr button[aria-label='Refund']",
-    );
-    expect(refundButton).toBeTruthy();
-    refundButton.click();
-
+    await openMenu();
+    menuItem("Refund")!.click();
     expect(emittedCustomAction).toEqual({ action: "refund", row: mockData[0] });
   });
 

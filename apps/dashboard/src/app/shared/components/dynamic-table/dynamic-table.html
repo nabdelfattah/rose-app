@@ -1,165 +1,169 @@
 <div class="flex flex-col gap-4">
   <!-- Top Bar: Search -->
   @if (searchable()) {
-    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-      <div class="relative w-full sm:w-80">
-        <span
-          class="pointer-events-none absolute inset-y-0 inset-s-0 flex items-center ps-3 text-zinc-400 dark:text-zinc-500"
-        >
-          <svg lucideSearch class="size-4"></svg>
-        </span>
-        <input
-          type="text"
-          [placeholder]="searchPlaceholder() | translate"
-          [ngModel]="internalSearch()"
-          (ngModelChange)="onSearchInput($event)"
-          class="w-full rounded-xl border border-zinc-200 bg-white py-2 ps-9 pe-9 text-sm text-zinc-900 placeholder:text-zinc-400 transition-colors focus:border-maroon-600 focus:outline-hidden focus:ring-2 focus:ring-maroon-600/20 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-maroon-500"
-          aria-label="Search table"
-        />
-        @if (internalSearch()) {
-          <button
-            type="button"
-            (click)="clearSearch()"
-            class="absolute inset-y-0 inset-e-0 flex items-center pe-3 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
-            aria-label="Clear search"
-          >
-            <svg lucideX class="size-4"></svg>
-          </button>
-        }
-      </div>
+  <div
+    class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3"
+  >
+    <div class="relative w-full sm:w-80">
+      <span
+        class="pointer-events-none absolute inset-y-0 inset-s-0 flex items-center ps-3 text-zinc-400"
+      >
+        <svg lucideSearch class="size-4"></svg>
+      </span>
+      <input
+        type="text"
+        [placeholder]="searchPlaceholder() | translate"
+        [ngModel]="internalSearch()"
+        (ngModelChange)="onSearchInput($event)"
+        class="w-full rounded-xl border border-zinc-200 bg-white py-2 ps-9 pe-9 text-sm text-zinc-900 placeholder:text-zinc-400 transition-colors focus:border-maroon-600 focus:outline-hidden focus:ring-2 focus:ring-maroon-600/20"
+        aria-label="Search table"
+      />
+      @if (internalSearch()) {
+      <button
+        type="button"
+        (click)="clearSearch()"
+        class="absolute inset-y-0 inset-e-0 flex items-center pe-3 text-zinc-400 hover:text-zinc-600"
+        aria-label="Clear search"
+      >
+        <svg lucideX class="size-4"></svg>
+      </button>
+      }
     </div>
+  </div>
   }
 
   <!-- Table Container with Horizontal Scroll -->
   <div
-    class="w-full overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-xs dark:border-zinc-800 dark:bg-zinc-900"
+    class="w-full overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-xs"
   >
     <div class="w-full overflow-x-auto">
       <table class="w-full border-collapse text-start text-sm">
         <!-- Table Header -->
         <thead
-          class="border-b border-zinc-200 bg-zinc-50 text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:border-zinc-800 dark:bg-zinc-800/60 dark:text-zinc-300"
+          class="border-b border-zinc-200 bg-zinc-50 text-xs font-semibold uppercase tracking-wider text-zinc-600"
         >
           <tr>
             @for (col of columns(); track col.field) {
-              <th
-                scope="col"
-                [style.width]="col.width || null"
-                class="px-4 py-3.5 transition-colors {{ col.headerClass || '' }}"
-                [ngClass]="getAlignmentClass(col.align)"
-                [attr.aria-sort]="
+            <th
+              scope="col"
+              [style.width]="col.width || null"
+              class="px-4 py-3.5 transition-colors {{ col.headerClass || '' }}"
+              [ngClass]="getAlignmentClass(col.align)"
+              [attr.aria-sort]="
                   isColumnSorted(col)
                     ? getColumnSortOrder(col) === 'asc'
                       ? 'ascending'
                       : 'descending'
                     : null
                 "
+            >
+              @if (sortable() && col.sortable !== false) {
+              <button
+                type="button"
+                (click)="onSort(col)"
+                class="group inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider text-inherit hover:text-maroon-600 focus:outline-hidden cursor-pointer"
+                [class.text-maroon-600]="isColumnSorted(col)"
               >
-                @if (sortable() && col.sortable !== false) {
-                  <button
-                    type="button"
-                    (click)="onSort(col)"
-                    class="group inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider text-inherit hover:text-maroon-600 focus:outline-hidden dark:hover:text-maroon-400 cursor-pointer"
-                    [class.text-maroon-600]="isColumnSorted(col)"
-                    [class.dark:text-maroon-400]="isColumnSorted(col)"
-                  >
-                    <span>{{ col.header | translate }}</span>
-                    <span class="inline-flex size-4 shrink-0 items-center justify-center">
-                      @if (!isColumnSorted(col)) {
-                        <svg
-                          lucideArrowUpDown
-                          class="size-3.5 text-zinc-400 opacity-60 transition-opacity group-hover:opacity-100 dark:text-zinc-500"
-                        ></svg>
-                      } @else if (getColumnSortOrder(col) === 'asc') {
-                        <svg lucideArrowUp class="size-3.5 text-maroon-600 dark:text-maroon-400"></svg>
-                      } @else {
-                        <svg lucideArrowDown class="size-3.5 text-maroon-600 dark:text-maroon-400"></svg>
-                      }
-                    </span>
-                  </button>
-                } @else {
-                  <span>{{ col.header | translate }}</span>
-                }
-              </th>
+                <span>{{ col.header | translate }}</span>
+                <span
+                  class="inline-flex size-4 shrink-0 items-center justify-center"
+                >
+                  @if (!isColumnSorted(col)) {
+                  <svg
+                    lucideArrowUpDown
+                    class="size-3.5 text-zinc-400 opacity-60 transition-opacity group-hover:opacity-100"
+                  ></svg>
+                  } @else if (getColumnSortOrder(col) === 'asc') {
+                  <svg lucideArrowUp class="size-3.5 text-maroon-600"></svg>
+                  } @else {
+                  <svg lucideArrowDown class="size-3.5 text-maroon-600"></svg>
+                  }
+                </span>
+              </button>
+              } @else {
+              <span>{{ col.header | translate }}</span>
+              }
+            </th>
             }
 
-            <!-- Actions Header -->
+            <!-- Actions Header (pinned to the end edge so it stays visible while scrolling) -->
             @if (actions() && actions()!.length > 0) {
-              <th
-                scope="col"
-                class="px-4 py-3.5 font-semibold uppercase tracking-wider"
-                [ngClass]="getAlignmentClass(actionsAlign())"
-              >
-                {{ actionsHeader() | translate }}
-              </th>
+            <th
+              scope="col"
+              class="sticky end-0 z-1 w-px whitespace-nowrap border-s border-zinc-200 bg-zinc-50 px-4 py-3.5 text-center font-semibold uppercase tracking-wider"
+            >
+              {{ actionsHeader() | translate }}
+            </th>
             }
           </tr>
         </thead>
 
         <!-- Table Body -->
-        <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800/80">
+        <tbody class="divide-y divide-zinc-100">
           <!-- Loading / Skeleton State -->
-          @if (loading()) {
-            @for (_ of [].constructor(skeletonRowsCount()); track $index) {
-              <tr class="animate-pulse">
-                @for (col of columns(); track col.field) {
-                  <td class="px-4 py-4" [ngClass]="getAlignmentClass(col.align)">
-                    <div
-                      class="h-4 rounded-md bg-zinc-200 dark:bg-zinc-700/60"
-                      [style.width]="col.width ? '70%' : '60%'"
-                    ></div>
-                  </td>
-                }
-                @if (actions() && actions()!.length > 0) {
-                  <td class="px-4 py-4" [ngClass]="getAlignmentClass(actionsAlign())">
-                    <div class="h-4 w-16 ms-auto rounded-md bg-zinc-200 dark:bg-zinc-700/60"></div>
-                  </td>
-                }
-              </tr>
+          @if (loading()) { @for (_ of [].constructor(skeletonRowsCount());
+          track $index) {
+          <tr class="animate-pulse">
+            @for (col of columns(); track col.field) {
+            <td class="px-4 py-4" [ngClass]="getAlignmentClass(col.align)">
+              <div
+                class="h-4 rounded-md bg-zinc-200"
+                [style.width]="col.width ? '70%' : '60%'"
+              ></div>
+            </td>
+            } @if (actions() && actions()!.length > 0) {
+            <td
+              class="sticky end-0 z-1 border-s border-zinc-100 bg-white px-4 py-4"
+            >
+              <div class="mx-auto size-9 rounded-lg bg-zinc-200"></div>
+            </td>
             }
-          }
+          </tr>
+          } }
 
           <!-- Empty State -->
           @else if (processedData().length === 0) {
-            <tr>
-              <td [attr.colspan]="totalColumnsCount()" class="px-6 py-14 text-center">
-                <div class="flex flex-col items-center justify-center gap-3">
-                  <div
-                    class="flex size-14 items-center justify-center rounded-full bg-zinc-100 text-zinc-400 dark:bg-zinc-800 dark:text-zinc-500"
-                  >
-                    <svg lucideInbox class="size-7"></svg>
-                  </div>
-                  <div class="space-y-1">
-                    <h4 class="text-base font-semibold text-zinc-800 dark:text-zinc-200">
-                      {{ emptyMessage() | translate }}
-                    </h4>
-                    <p class="text-sm text-zinc-500 dark:text-zinc-400 max-w-sm">
-                      {{ emptyDescription() | translate }}
-                    </p>
-                  </div>
+          <tr>
+            <td
+              [attr.colspan]="totalColumnsCount()"
+              class="px-6 py-14 text-center"
+            >
+              <div class="flex flex-col items-center justify-center gap-3">
+                <div
+                  class="flex size-14 items-center justify-center rounded-full bg-zinc-100 text-zinc-400"
+                >
+                  <svg lucideInbox class="size-7"></svg>
                 </div>
-              </td>
-            </tr>
+                <div class="space-y-1">
+                  <h4 class="text-base font-semibold text-zinc-800">
+                    {{ emptyMessage() | translate }}
+                  </h4>
+                  <p class="text-sm text-zinc-500 max-w-sm">
+                    {{ emptyDescription() | translate }}
+                  </p>
+                </div>
+              </div>
+            </td>
+          </tr>
           }
 
           <!-- Normal Data Rows -->
-          @else {
-            @for (row of processedData(); track $index) {
-              <tr
-                (click)="onRowClick(row)"
-                class="transition-colors hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40 text-zinc-700 dark:text-zinc-300"
-              >
-                @for (col of columns(); track col.field) {
-                  <td
-                    class="px-4 py-3.5 align-middle {{
+          @else { @for (row of processedData(); track $index) {
+          <tr
+            (click)="onRowClick(row)"
+            class="group transition-colors hover:bg-zinc-50/80 text-zinc-700"
+          >
+            @for (col of columns(); track col.field) {
+            <td
+              class="px-4 py-3.5 align-middle {{
                       typeof col.cellClass === 'function' ? col.cellClass(row) : (col.cellClass || '')
                     }}"
-                    [ngClass]="getAlignmentClass(col.align)"
-                  >
-                    <!-- Custom Template (col.customTemplate or customTemplates dictionary) -->
-                    @if (col.customTemplate) {
-                      <ng-container
-                        *ngTemplateOutlet="
+              [ngClass]="getAlignmentClass(col.align)"
+            >
+              <!-- Custom Template (col.customTemplate or customTemplates dictionary) -->
+              @if (col.customTemplate) {
+              <ng-container
+                *ngTemplateOutlet="
                           col.customTemplate;
                           context: {
                             $implicit: row,
@@ -168,10 +172,10 @@
                             value: getFieldValue(row, col.field)
                           }
                         "
-                      ></ng-container>
-                    } @else if (getCustomTemplate(col.field)) {
-                      <ng-container
-                        *ngTemplateOutlet="
+              ></ng-container>
+              } @else if (getCustomTemplate(col.field)) {
+              <ng-container
+                *ngTemplateOutlet="
                           getCustomTemplate(col.field)!;
                           context: {
                             $implicit: row,
@@ -180,155 +184,187 @@
                             value: getFieldValue(row, col.field)
                           }
                         "
-                      ></ng-container>
-                    }
+              ></ng-container>
+              }
 
-                    <!-- Image Type -->
-                    @else if (col.type === 'image') {
-                      <div class="inline-flex items-center">
-                        @if (asString(getFieldValue(row, col.field))) {
-                          <img
-                            [src]="asString(getFieldValue(row, col.field))!"
-                            [alt]="col.imageAlt ? col.imageAlt(row) : col.header"
-                            (error)="onImageError($event, col.imageFallback)"
-                            class="size-10 rounded-lg object-cover border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-800"
-                          />
-                        } @else {
-                          <div
-                            class="flex size-10 items-center justify-center rounded-lg border border-dashed border-zinc-200 bg-zinc-50 text-xs text-zinc-400 dark:border-zinc-800 dark:bg-zinc-800 dark:text-zinc-500"
-                          >
-                            N/A
-                          </div>
-                        }
-                      </div>
-                    }
+              <!-- Image Type -->
+              @else if (col.type === 'image') {
+              <div class="inline-flex items-center">
+                @if (asString(getFieldValue(row, col.field))) {
+                <img
+                  [src]="asString(getFieldValue(row, col.field))!"
+                  [alt]="col.imageAlt ? col.imageAlt(row) : col.header"
+                  (error)="onImageError($event, col.imageFallback)"
+                  class="size-10 rounded-lg object-cover border border-zinc-200 bg-zinc-50"
+                />
+                } @else {
+                <div
+                  class="flex size-10 items-center justify-center rounded-lg border border-dashed border-zinc-200 bg-zinc-50 text-xs text-zinc-400"
+                >
+                  N/A
+                </div>
+                }
+              </div>
+              }
 
-                    <!-- Badge Type -->
-                    @else if (col.type === 'badge') {
-                      <span
-                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold {{
+              <!-- Badge Type -->
+              @else if (col.type === 'badge') {
+              <span
+                class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold {{
                           getBadgeClass(row, col)
                         }}"
-                      >
-                        {{ formatValue(row, col) }}
-                      </span>
-                    }
+              >
+                {{ formatValue(row, col) }}
+              </span>
+              }
 
-                    <!-- Currency Type -->
-                    @else if (col.type === 'currency') {
-                      <span class="font-medium text-zinc-900 dark:text-zinc-100">
-                        {{
-                          asCurrency(getFieldValue(row, col.field))
-                            | currency: (col.currencyCode || 'USD') : 'symbol' : '1.2-2'
-                        }}
-                      </span>
-                    }
+              <!-- Currency Type -->
+              @else if (col.type === 'currency') {
+              <span class="font-medium text-zinc-900">
+                {{ asCurrency(getFieldValue(row, col.field)) | currency:
+                (col.currencyCode || 'USD') : 'symbol' : '1.2-2' }}
+              </span>
+              }
 
-                    <!-- Date Type -->
-                    @else if (col.type === 'date') {
-                      <span class="text-zinc-600 dark:text-zinc-400">
-                        {{ asDate(getFieldValue(row, col.field)) | date: (col.dateFormat || 'mediumDate') }}
-                      </span>
-                    }
+              <!-- Date Type -->
+              @else if (col.type === 'date') {
+              <span class="text-zinc-600">
+                {{ asDate(getFieldValue(row, col.field)) | date: (col.dateFormat
+                || 'mediumDate') }}
+              </span>
+              }
 
-                    <!-- Number Type -->
-                    @else if (col.type === 'number') {
-                      <span class="font-mono text-zinc-800 dark:text-zinc-200">
-                        {{ asNumeric(getFieldValue(row, col.field)) | number }}
-                      </span>
-                    }
+              <!-- Number Type -->
+              @else if (col.type === 'number') {
+              <span class="font-mono text-zinc-800">
+                {{ asNumeric(getFieldValue(row, col.field)) | number }}
+              </span>
+              }
 
-                    <!-- Default Text Type -->
-                    @else {
-                      <span>{{ formatValue(row, col) }}</span>
-                    }
-                  </td>
-                }
-
-                <!-- Actions Column -->
-                @if (actions() && actions()!.length > 0) {
-                  <td class="px-4 py-3.5 align-middle" [ngClass]="getAlignmentClass(actionsAlign())">
-                    <div
-                      class="inline-flex items-center gap-1.5"
-                      [ngClass]="actionsAlign() === 'end' ? 'justify-end' : actionsAlign() === 'center' ? 'justify-center' : 'justify-start'"
-                    >
-                      @for (action of actions()!; track action.id) {
-                        @if (isActionVisible(action, row)) {
-                          <button
-                            type="button"
-                            (click)="onActionClick(action, row, $event)"
-                            [disabled]="isActionDisabled(action, row)"
-                            [attr.aria-label]="(action.label || action.id) | translate"
-                            [title]="(action.label || action.id) | translate"
-                            class="inline-flex size-8 cursor-pointer items-center justify-center rounded-lg border border-transparent transition-colors disabled:opacity-40 disabled:cursor-not-allowed {{
-                              action.colorClass ||
-                                (action.id === 'edit'
-                                  ? 'text-zinc-600 hover:bg-maroon-50 hover:text-maroon-600 dark:text-zinc-400 dark:hover:bg-maroon-950/40 dark:hover:text-maroon-400'
-                                  : action.id === 'delete'
-                                  ? 'text-zinc-600 hover:bg-red-50 hover:text-red-600 dark:text-zinc-400 dark:hover:bg-red-950/40 dark:hover:text-red-400'
-                                  : action.id === 'restore' || action.icon === 'rotate-ccw'
-                                  ? 'text-zinc-600 hover:bg-emerald-50 hover:text-emerald-600 dark:text-zinc-400 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-400'
-                                  : action.id === 'approve' || action.icon === 'check'
-                                  ? 'text-zinc-600 hover:bg-green-50 hover:text-green-600 dark:text-zinc-400 dark:hover:bg-green-950/40 dark:hover:text-green-400'
-                                  : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100')
-                            }}"
-                          >
-                            @if (action.customTemplate) {
-                              <ng-container
-                                *ngTemplateOutlet="
-                                  action.customTemplate;
-                                  context: { $implicit: row, row: row, action: action }
-                                "
-                              ></ng-container>
-                            } @else if (action.id === 'edit' || action.icon === 'pencil') {
-                              <svg lucidePencil class="size-4"></svg>
-                            } @else if (action.id === 'delete' || action.icon === 'trash-2') {
-                              <svg lucideTrash2 class="size-4"></svg>
-                            } @else if (action.id === 'view' || action.icon === 'eye') {
-                              <svg lucideEye class="size-4"></svg>
-                            } @else if (action.id === 'restore' || action.icon === 'rotate-ccw') {
-                              <svg lucideRotateCcw class="size-4"></svg>
-                            } @else if (action.id === 'approve' || action.icon === 'check') {
-                              <svg lucideCheck class="size-4"></svg>
-                            } @else {
-                              <span class="text-xs font-semibold">{{ (action.label || action.id) | translate }}</span>
-                            }
-                          </button>
-                        }
-                      }
-                    </div>
-                  </td>
-                }
-              </tr>
+              <!-- Default Text Type -->
+              @else {
+              <span>{{ formatValue(row, col) }}</span>
+              }
+            </td>
             }
-          }
+
+            <!-- Actions Column: one trigger per row, pinned to the end edge so it stays
+                     visible however wide the table scrolls. The menu itself is the shared popover below. -->
+            @if (actions() && actions()!.length > 0) {
+            <td
+              class="sticky end-0 z-1 w-px whitespace-nowrap border-s border-zinc-100 bg-white px-4 py-3.5 text-center align-middle transition-colors group-hover:bg-zinc-50"
+            >
+              @if (getVisibleActions(row).length > 0) {
+              <button
+                type="button"
+                (click)="openActionsMenu(row, $event)"
+                aria-haspopup="menu"
+                [attr.aria-expanded]="activeRow() === row"
+                [attr.aria-label]="actionsHeader() | translate"
+                [title]="actionsHeader() | translate"
+                class="inline-flex size-9 cursor-pointer items-center justify-center rounded-lg border border-zinc-300 bg-white text-zinc-500 transition-colors hover:bg-zinc-50 hover:text-zinc-800 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-maroon-600/30"
+              >
+                <svg
+                  lucideEllipsisVertical
+                  class="size-4"
+                  aria-hidden="true"
+                ></svg>
+              </button>
+              }
+            </td>
+            }
+          </tr>
+          } }
         </tbody>
       </table>
     </div>
 
     <!-- Table Footer: Pagination & Summary -->
     @if (processedData().length > 0 || totalRecords() > 0) {
-      <div
-        class="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-zinc-200 bg-zinc-50/50 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900/60"
-      >
-        <!-- Range Summary -->
-        <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 text-center sm:text-start">
-          {{ 'dashboard.table.showing' | translate }}
-          <span class="font-semibold text-zinc-800 dark:text-zinc-200">{{ displayRange().start }}</span>
-          {{ 'dashboard.table.to' | translate }}
-          <span class="font-semibold text-zinc-800 dark:text-zinc-200">{{ displayRange().end }}</span>
-          {{ 'dashboard.table.of' | translate }}
-          <span class="font-semibold text-zinc-800 dark:text-zinc-200">{{ displayRange().total }}</span>
-          {{ 'dashboard.table.results' | translate }}
-        </p>
+    <div
+      class="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-zinc-200 bg-zinc-50/50 px-4 py-3"
+    >
+      <!-- Range Summary -->
+      <p class="text-xs sm:text-sm text-zinc-500 text-center sm:text-start">
+        {{ 'dashboard.table.showing' | translate }}
+        <span class="font-semibold text-zinc-800"
+          >{{ displayRange().start }}</span
+        >
+        {{ 'dashboard.table.to' | translate }}
+        <span class="font-semibold text-zinc-800"
+          >{{ displayRange().end }}</span
+        >
+        {{ 'dashboard.table.of' | translate }}
+        <span class="font-semibold text-zinc-800"
+          >{{ displayRange().total }}</span
+        >
+        {{ 'dashboard.table.results' | translate }}
+      </p>
 
-        <!-- Reusable Shared Paginator -->
-        <app-paginator
-          [page]="page()"
-          [totalPages]="effectiveTotalPages()"
-          (pageChange)="onPageChange($event)"
-        ></app-paginator>
-      </div>
+      <!-- Reusable Shared Paginator -->
+      <app-paginator
+        [page]="page()"
+        [totalPages]="effectiveTotalPages()"
+        (pageChange)="onPageChange($event)"
+      ></app-paginator>
+    </div>
     }
   </div>
 </div>
+
+<!-- Row actions menu, shared by all rows (opened from a row's ⋮ trigger) -->
+<p-popover
+  #actionsMenu
+  appendTo="body"
+  styleClass="rounded-2xl! overflow-hidden"
+  (onHide)="activeRow.set(null)"
+>
+  <ng-template #content>
+    <ul role="menu" class="flex min-w-40 flex-col gap-1 py-1">
+      @for (action of activeRowActions(); track action.id) { @let row =
+      activeRow()!;
+      <li role="none">
+        <button
+          type="button"
+          role="menuitem"
+          (click)="onMenuActionClick(action, $event)"
+          [disabled]="isActionDisabled(action, row)"
+          class="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2.5 text-start text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40 {{
+              action.colorClass ||
+                (action.id === 'edit'
+                  ? 'text-blue-600 hover:bg-blue-50'
+                  : action.id === 'delete'
+                  ? 'text-red-600 hover:bg-red-50'
+                  : action.id === 'restore' || action.icon === 'rotate-ccw'
+                  ? 'text-emerald-600 hover:bg-emerald-50'
+                  : action.id === 'approve' || action.icon === 'check'
+                  ? 'text-green-600 hover:bg-green-50'
+                  : 'text-zinc-700 hover:bg-zinc-100')
+            }}"
+        >
+          @if (action.customTemplate) {
+          <ng-container
+            *ngTemplateOutlet="
+                  action.customTemplate;
+                  context: { $implicit: row, row: row, action: action }
+                "
+          ></ng-container>
+          } @else { @if (action.id === 'edit' || action.icon === 'pencil') {
+          <svg lucidePencil class="size-4" aria-hidden="true"></svg>
+          } @else if (action.id === 'delete' || action.icon === 'trash-2') {
+          <svg lucideTrash2 class="size-4" aria-hidden="true"></svg>
+          } @else if (action.id === 'view' || action.icon === 'eye') {
+          <svg lucideEye class="size-4" aria-hidden="true"></svg>
+          } @else if (action.id === 'restore' || action.icon === 'rotate-ccw') {
+          <svg lucideRotateCcw class="size-4" aria-hidden="true"></svg>
+          } @else if (action.id === 'approve' || action.icon === 'check') {
+          <svg lucideCheck class="size-4" aria-hidden="true"></svg>
+          }
+          <span>{{ (action.label || action.id) | translate }}</span>
+          }
+        </button>
+      </li>
+      }
+    </ul>
+  </ng-template>
+</p-popover>

@@ -8,7 +8,8 @@
   </aside>
 
   <div class="flex min-h-dvh min-w-0 flex-col">
-    <app-navbar class="sticky top-0 z-10 block h-17.5 bg-white"></app-navbar>
+    <!-- Auto height below md, where the breadcrumb sits on a second row -->
+    <app-navbar class="sticky top-0 z-10 block bg-white md:h-17.5"></app-navbar>
 
     <main class="flex-1 bg-zinc-50 p-4 pb-24 md:p-4 md:pb-4 lg:p-6">
       <router-outlet></router-outlet>

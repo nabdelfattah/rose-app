@@ -522,6 +522,98 @@
       "sales": "Sales",
       "low-stock": "Low Stock Products"
     },
+    "categories": {
+      "title": "All Categories",
+      "add": "Add a new category",
+      "submit": "Add Category",
+      "edit": "Edit Category",
+      "save": "Save Changes",
+      "back": "Back to categories",
+      "not-found": "This category could not be loaded.",
+      "current-image": "Current image",
+      "columns": {
+        "image": "Image",
+        "title": "Name",
+        "description": "Description",
+        "products": "Products",
+        "created-at": "Created At"
+      },
+      "delete": {
+        "title": "Delete Category",
+        "message": "Are you sure you want to delete \"{{title}}\"? This action cannot be undone.",
+        "cancel": "Cancel",
+        "confirm": "Delete"
+      },
+      "messages": {
+        "success": "Success",
+        "added": "Category added successfully",
+        "updated": "Category updated successfully",
+        "deleted": "Category deleted successfully"
+      }
+    },
+    "occasions": {
+      "title": "All Occasions",
+      "add": "Add a new occasion",
+      "new": "Add a New Occasion",
+      "submit": "Add Occasion",
+      "edit": "Update Occasion",
+      "edit-title": "Update Occasion: {{title}}",
+      "save": "Update Occasion",
+      "back": "Back to occasions",
+      "not-found": "This occasion could not be loaded.",
+      "current-image": "Current image",
+      "columns": {
+        "image": "Image",
+        "title": "Name",
+        "description": "Description",
+        "created-at": "Created At"
+      },
+      "delete": {
+        "title": "Delete Occasion",
+        "message": "Are you sure you want to delete \"{{title}}\"? This action cannot be undone.",
+        "cancel": "Cancel",
+        "confirm": "Delete"
+      },
+      "messages": {
+        "success": "Success",
+        "added": "Occasion added successfully",
+        "updated": "Occasion updated successfully",
+        "deleted": "Occasion deleted successfully"
+      }
+    },
+    "products": {
+      "title": "All Products",
+      "add": "Add a new product",
+      "new": "Add a New Product",
+      "submit": "Add Product",
+      "edit": "Update Product",
+      "edit-title": "Update Product: {{title}}",
+      "save": "Update Product",
+      "back": "Back to products",
+      "not-found": "This product could not be loaded.",
+      "current-cover": "Current cover",
+      "current-gallery": "Current gallery",
+      "columns": {
+        "cover": "Cover",
+        "title": "Title",
+        "price": "Price",
+        "stock": "Quantity",
+        "category": "Category",
+        "created-at": "Created At"
+      },
+      "delete": {
+        "title": "Delete Product",
+        "message": "Are you sure you want to delete \"{{title}}\"? This action cannot be undone.",
+        "cancel": "Cancel",
+        "confirm": "Delete"
+      },
+      "messages": {
+        "success": "Success",
+        "added": "Product added successfully",
+        "updated": "Product updated successfully",
+        "deleted": "Product deleted successfully"
+      }
+    },
     "table": {
       "search-placeholder": "Search...",
       "no-data": "No records found",
@@ -539,11 +631,15 @@
     "form":{
       "categories":{
         "name":"Name",
-        "category-image":"Category Image"
+        "category-image":"Category Image",
+        "description": "Description",
+        "keep-image": "Leave empty to keep the current image. Allowed JPG, PNG or WEBP. Max Size: 2MB"
       },
       "occasions":{
         "name":"Name",
-        "occasion-image":"Ocassion Image"
+        "enter-name":"Enter occasion name",
+        "occasion-image":"Occasion Image",
+        "keep-image": "Leave empty to keep the current image. Allowed JPG, PNG or WEBP. Max Size: 2MB"
       },
       "products":{
         "title":"Title",
@@ -563,7 +659,12 @@
         "category":"Category",
         "occasion":"Occasion",
         "select-option":"Select an option",
-        "add-product":"Add Product"
+        "add-product":"Add Product",
+        "price-placeholder":"Example: 5000",
+        "discount-placeholder":"Example: 5",
+        "quantity-placeholder":"Example: 200",
+        "keep-image":"Leave empty to keep the current cover. Allowed JPG, PNG or WEBP. Max Size: 2MB",
+        "keep-gallery":"Leave empty to keep the current gallery, or pick images to replace it. Allowed JPG, PNG or WEBP. Max Size: 2MB"
       },
       "invalid-format": "Image format is not supported.",
       "max-size": "Image size exceeds the allowed limit."

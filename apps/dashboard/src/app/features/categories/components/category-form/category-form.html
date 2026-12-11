@@ -1,0 +1,49 @@
+<section class="flex flex-col gap-6 rounded-2xl bg-white p-4 sm:p-6">
+  <!-- Header -->
+  <div class="flex items-center gap-3">
+    <a
+      [routerLink]="backLink"
+      class="inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-zinc-600 transition hover:bg-zinc-100"
+      [attr.aria-label]="'dashboard.categories.back' | translate"
+      [title]="'dashboard.categories.back' | translate"
+    >
+      <svg lucideArrowLeft class="size-5 rtl:rotate-180" aria-hidden="true"></svg>
+    </a>
+    <h1 class="text-xl font-bold text-zinc-800 sm:text-2xl">
+      {{ (isEdit ? 'dashboard.categories.edit' : 'dashboard.categories.submit') | translate }}
+    </h1>
+  </div>
+
+  @if (category.isLoading()) {
+    <div class="flex justify-center py-16" role="status">
+      <svg lucideLoaderCircle class="size-8 animate-spin text-maroon-600" aria-hidden="true"></svg>
+      <span class="sr-only">{{ 'dashboard.table.loading' | translate }}</span>
+    </div>
+  } @else if (category.error()) {
+    <p class="py-16 text-center text-sm text-zinc-500">
+      {{ 'dashboard.categories.not-found' | translate }}
+    </p>
+  } @else {
+    <!-- Current image on the edit page, so the user knows what an empty upload keeps -->
+    @if (category.value()?.image; as image) {
+      <div class="mx-auto flex w-full items-center gap-3 lg:w-[80%]">
+        <img
+          [src]="image"
+          [alt]="category.value()?.title"
+          class="size-16 rounded-lg border border-zinc-200 object-cover"
+        />
+        <span class="text-sm text-zinc-600">
+          {{ 'dashboard.categories.current-image' | translate }}
+        </span>
+      </div>
+    }
+
+    <div [class.pointer-events-none]="saving()" [class.opacity-60]="saving()" [attr.aria-busy]="saving()">
+      <app-dynamic-form
+        [fields]="fields()"
+        [buttonLabel]="isEdit ? 'dashboard.categories.save' : 'dashboard.categories.submit'"
+        (formSubmit)="onSubmit($event)"
+      />
+    </div>
+  }
+</section>

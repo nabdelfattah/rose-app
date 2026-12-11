@@ -8,6 +8,7 @@ import {
   output,
   signal,
   TemplateRef,
+  viewChild,
 } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import {
@@ -25,6 +26,7 @@ import {
   LucideArrowUp,
   LucideArrowUpDown,
   LucideCheck,
+  LucideEllipsisVertical,
   LucideEye,
   LucideInbox,
   LucidePencil,
@@ -35,6 +37,7 @@ import {
 } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
 import { Paginator } from "@rose-app/ui";
+import { Popover } from "@openng/optimus-ui/popover";
 import {
   ColumnAlign,
   SortEvent,
@@ -67,6 +70,8 @@ import {
     LucideCheck,
     LucideInbox,
     LucideX,
+    LucideEllipsisVertical,
+    Popover,
   ],
   templateUrl: "./dynamic-table.html",
   styleUrl: "./dynamic-table.css",
@@ -120,6 +125,14 @@ export class DynamicTable<T = Record<string, unknown>> implements OnInit {
 
   // Internal state
   internalSearch = signal<string>("");
+
+  // One actions popover is shared by all rows; activeRow is the row whose menu is open
+  private readonly actionsMenu = viewChild<Popover>("actionsMenu");
+  activeRow = signal<T | null>(null);
+  activeRowActions = computed<TableAction<T>[]>(() => {
+    const row = this.activeRow();
+    return row ? this.getVisibleActions(row) : [];
+  });
   internalSort = signal<SortEvent | null>(null);
 
   // Effective sort state (currentSort input takes precedence if provided)
@@ -325,6 +338,27 @@ export class DynamicTable<T = Record<string, unknown>> implements OnInit {
     } else if (action.id === "view") {
       this.view.emit(row);
     }
+  }
+
+  // Opens the actions menu under the clicked row's trigger, or closes it if already open
+  openActionsMenu(row: T, event: MouseEvent): void {
+    event.stopPropagation();
+    this.activeRow.set(row);
+    this.actionsMenu()?.toggle(event);
+  }
+
+  // Runs an action picked from the menu, then closes the menu
+  onMenuActionClick(action: TableAction<T>, event: MouseEvent): void {
+    const row = this.activeRow();
+    if (!row || this.isActionDisabled(action, row)) return;
+    this.onActionClick(action, row, event);
+    this.actionsMenu()?.hide();
+  }
+
+  getVisibleActions(row: T): TableAction<T>[] {
+    return (this.actions() ?? []).filter((action) =>
+      this.isActionVisible(action, row),
+    );
   }
 
   isActionVisible(action: TableAction<T>, row: T): boolean {

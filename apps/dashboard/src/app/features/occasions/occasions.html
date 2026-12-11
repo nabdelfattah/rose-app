@@ -1,1 +1,53 @@
-<p>occasions works!</p>
+<div class="flex flex-col gap-4">
+  <app-toolbar
+    title="dashboard.occasions.title"
+    addLabel="dashboard.occasions.add"
+    addLink="add"
+    (searchTerms)="onSearch($event)"
+  />
+
+  <!-- The toolbar owns the search box, so the table's own search is turned off -->
+  <app-dynamic-table
+    [data]="rows()"
+    [columns]="columns"
+    [actions]="actions"
+    [loading]="occasions.isLoading()"
+    [serverSide]="true"
+    [searchable]="false"
+    [page]="page()"
+    [pageSize]="pageSize"
+    [totalRecords]="metadata()?.total ?? 0"
+    [totalPages]="metadata()?.totalPages ?? null"
+    (pageChange)="onPageChange($event)"
+    (edit)="onEdit($event)"
+    (delete)="occasionToDelete.set($event)"
+  />
+</div>
+
+<!-- Delete confirmation -->
+<p-dialog
+  [visible]="!!occasionToDelete()"
+  (visibleChange)="!$event && occasionToDelete.set(null)"
+  [modal]="true"
+  [dismissableMask]="!isDeleting()"
+  [closable]="!isDeleting()"
+  [draggable]="false"
+  [style]="{ width: '28rem' }"
+  [breakpoints]="{ '640px': '95vw' }"
+  [header]="'dashboard.occasions.delete.title' | translate"
+>
+  <p class="text-sm text-zinc-600">
+    {{ 'dashboard.occasions.delete.message' | translate: { title: occasionToDelete()?.title } }}
+  </p>
+
+  <ng-template #footer>
+    <div class="flex w-full flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+      <button appButton type="button" variant="subtle" [disabled]="isDeleting()" (click)="occasionToDelete.set(null)">
+        {{ 'dashboard.occasions.delete.cancel' | translate }}
+      </button>
+      <button appButton type="button" variant="destructive" [loading]="isDeleting()" (click)="confirmDelete()">
+        {{ 'dashboard.occasions.delete.confirm' | translate }}
+      </button>
+    </div>
+  </ng-template>
+</p-dialog>
